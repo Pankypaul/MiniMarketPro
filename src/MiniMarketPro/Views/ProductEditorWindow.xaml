@@ -1,0 +1,142 @@
+<Window x:Class="MiniMarketPro.Views.ProductEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Producto"
+        WindowStartupLocation="CenterOwner"
+        Width="520" Height="640"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.25" Color="#000000" />
+    </Window.Resources>
+
+    <Border Margin="12" Background="{DynamicResource SurfaceBrush}" CornerRadius="12"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            Effect="{StaticResource CardShadow}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Barra de título -->
+            <Border Grid.Row="0" Background="{DynamicResource AccentBrush}" CornerRadius="12,12,0,0" Padding="16,12">
+                <DockPanel>
+                    <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               VerticalAlignment="Center" />
+                    <Button HorizontalAlignment="Right" Click="OnCancelClick" Width="30" Height="30"
+                            Background="Transparent" BorderThickness="0" Foreground="White">
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                    </Button>
+                </DockPanel>
+            </Border>
+
+            <!-- Contenido -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20,16">
+                <StackPanel>
+                    <TextBlock Text="CÓDIGO *" Style="{DynamicResource FieldLabel}" />
+                    <TextBox x:Name="CodeBox" Style="{DynamicResource BaseTextBox}" />
+
+                    <TextBlock Text="CÓDIGO DE BARRAS" Style="{DynamicResource FieldLabel}" />
+                    <TextBox x:Name="BarcodeBox" Style="{DynamicResource BaseTextBox}" />
+
+                    <TextBlock Text="NOMBRE *" Style="{DynamicResource FieldLabel}" />
+                    <TextBox x:Name="NameBox" Style="{DynamicResource BaseTextBox}" />
+
+                    <TextBlock Text="CATEGORÍA" Style="{DynamicResource FieldLabel}" />
+                    <ComboBox x:Name="CategoryCombo" Style="{DynamicResource BaseComboBox}"
+                              SelectedValuePath="Id">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="MARCA" Style="{DynamicResource FieldLabel}" />
+                    <TextBox x:Name="BrandBox" Style="{DynamicResource BaseTextBox}" />
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="PRECIO DE COMPRA" Style="{DynamicResource FieldLabel}" />
+                            <TextBox x:Name="PurchasePriceBox" TextChanged="OnPriceTextChanged"
+                                     ToolTip="Escribe el monto: los puntos de mil se agregan solos"
+                                     Style="{DynamicResource BaseTextBox}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="PRECIO DE VENTA" Style="{DynamicResource FieldLabel}" />
+                            <TextBox x:Name="SalePriceBox" TextChanged="OnPriceTextChanged"
+                                     ToolTip="Escribe el monto: los puntos de mil se agregan solos"
+                                     Style="{DynamicResource BaseTextBox}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="STOCK" Style="{DynamicResource FieldLabel}" />
+                            <TextBox x:Name="StockBox" Style="{DynamicResource BaseTextBox}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="STOCK MÍNIMO" Style="{DynamicResource FieldLabel}" />
+                            <TextBox x:Name="MinStockBox" Style="{DynamicResource BaseTextBox}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="12,0,0,0">
+                            <TextBlock Text="IVA (%)" Style="{DynamicResource FieldLabel}" />
+                            <TextBox x:Name="TaxBox" Style="{DynamicResource BaseTextBox}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="IMAGEN DEL PRODUCTO" Style="{DynamicResource FieldLabel}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ImageBox" Style="{DynamicResource BaseTextBox}" IsReadOnly="True" />
+                        <Button Grid.Column="1" Content="Examinar…" Click="OnSelectImageClick"
+                                Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" />
+                    </Grid>
+
+                    <CheckBox x:Name="ActiveCheck" Content="Producto activo" IsChecked="True"
+                              Style="{DynamicResource BaseCheckBox}" Margin="0,14,0,0" />
+
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12"
+                               TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Botones (siempre visibles al pie de la ventana) -->
+            <Border Grid.Row="2" Padding="20,12" BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="Eliminar" Click="OnDeleteClick"
+                            Style="{DynamicResource DangerButton}" Padding="16,9"
+                            Visibility="Collapsed" x:Name="DeleteButton" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Cancelar" Click="OnCancelClick"
+                                Style="{DynamicResource SecondaryButton}" Margin="0,0,8,0" Padding="18,9" />
+                        <Button Content="Guardar" Click="OnSaveClick"
+                                Style="{DynamicResource PrimaryButton}" Padding="18,9" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

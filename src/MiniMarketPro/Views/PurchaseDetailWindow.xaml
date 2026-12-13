@@ -1,0 +1,135 @@
+<Window x:Class="MiniMarketPro.Views.PurchaseDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Detalle de compra"
+        WindowStartupLocation="CenterOwner"
+        Width="620" Height="560"
+        WindowStyle="None"
+        Background="{DynamicResource BackgroundBrush}">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.25" Color="#000000" />
+    </Window.Resources>
+
+    <Border Margin="12" Background="{DynamicResource SurfaceBrush}" CornerRadius="12"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+            Effect="{StaticResource CardShadow}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />   <!-- Título -->
+                <RowDefinition Height="Auto" />   <!-- N°, fecha, documento -->
+                <RowDefinition Height="Auto" />   <!-- Proveedor, registrada por -->
+                <RowDefinition Height="*" />      <!-- Tabla de productos -->
+                <RowDefinition Height="Auto" />   <!-- Total + cerrar -->
+            </Grid.RowDefinitions>
+
+            <!-- Barra de título -->
+            <Border Grid.Row="0" Background="{DynamicResource AccentBrush}" CornerRadius="12,12,0,0" Padding="16,12">
+                <DockPanel>
+                    <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
+                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               VerticalAlignment="Center" />
+                    <Button HorizontalAlignment="Right" Click="OnCloseClick" Width="30" Height="30"
+                            Background="Transparent" BorderThickness="0" Foreground="White">
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                    </Button>
+                </DockPanel>
+            </Border>
+
+            <!-- Datos de la compra -->
+            <Border Grid.Row="1" Padding="20,16">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="N° DE COMPRA" Style="{DynamicResource FieldLabel}" />
+                        <TextBlock x:Name="NumberText" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <TextBlock Text="FECHA" Style="{DynamicResource FieldLabel}" />
+                        <TextBlock x:Name="DateText" FontSize="13"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="8,0,0,0">
+                        <TextBlock Text="N° DOCUMENTO" Style="{DynamicResource FieldLabel}" />
+                        <TextBlock x:Name="InvoiceText" FontSize="13"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Proveedor + usuario -->
+            <Border Grid.Row="2" Padding="20,0,20,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="PROVEEDOR" Style="{DynamicResource FieldLabel}" />
+                        <TextBlock x:Name="SupplierText" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                        <TextBlock Text="REGISTRADA POR" Style="{DynamicResource FieldLabel}" />
+                        <TextBlock x:Name="UserText" FontSize="13"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Tabla de productos -->
+            <Border Grid.Row="3" Margin="20,12,20,0" Background="Transparent"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                    CornerRadius="8" Padding="0" ClipToBounds="True">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Margin="14,12" FontFamily="Segoe UI" FontSize="13"
+                               FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
+                               Text="Productos comprados" />
+                    <DataGrid x:Name="ItemsGrid" Style="{DynamicResource BaseDataGrid}"
+                              IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                              AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Cant." Binding="{Binding Quantity}" Width="70">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Center" />
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Producto" Binding="{Binding Description}" Width="*" />
+                            <DataGridTextColumn Header="Descripción" Binding="{Binding Note}" Width="*" />
+                            <DataGridTextColumn Header="Total" Binding="{Binding LineTotal, Converter={StaticResource Currency}}" Width="110" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Total + cerrar -->
+            <Border Grid.Row="4" Margin="20,12,20,16" Padding="14,12"
+                    Background="{DynamicResource SurfaceAltBrush}" CornerRadius="8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="TOTAL DE LA COMPRA" FontSize="11"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                        <TextBlock x:Name="TotalText" FontFamily="Segoe UI" FontSize="26" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                        <TextBlock x:Name="SummaryText" FontSize="11"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Cerrar" Click="OnCloseClick"
+                            Style="{DynamicResource PrimaryButton}" Padding="20,10"
+                            VerticalAlignment="Bottom" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,12 @@
+<Project>
+
+  <!--
+    Permite compilar el proyecto WPF (net8.0-windows) desde Linux (WSL) con fines
+    de validación. En Windows esta condición no aplica y el build es el normal de
+    Visual Studio 2022.
+  -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+</Project>

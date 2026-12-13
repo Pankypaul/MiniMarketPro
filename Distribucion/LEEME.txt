@@ -1,0 +1,64 @@
+=====================================================
+  MINIMARKET PRO 1.0 - PAQUETE DE DISTRIBUCIÓN
+  Software de gestión para minimarkets (Chile)
+=====================================================
+
+CONTENIDO DE ESTA CARPETA
+-------------------------
+1) Instalar.bat / Instalar.ps1 / Desinstalar.bat / Desinstalar.ps1
+   → Instalador listo para usar en cualquier PC con Windows 10/11 (64 bits).
+   → NO requiere permisos de administrador (se instala solo para tu usuario).
+   → Crea acceso directo en el Escritorio y en el menú Inicio, y aparece en
+     "Agregar o quitar programas" para poder desinstalarlo desde Windows.
+
+2) MiniMarketPro-1.0-win64-portable.zip
+   → Versión portable: descomprimir en cualquier carpeta (o pendrive)
+     y ejecutar MiniMarketPro.exe. Ideal para probar o llevar a otro equipo.
+
+3) MiniMarketPro-portable\
+   → Carpeta ya descomprimida (la usa Instalar.bat). Ejecutable directamente.
+
+4) Instalador.iss
+   → Script para generar un Setup.exe profesional (con asistente de Windows)
+     usando Inno Setup (gratis, https://jrsoftware.org/isdl.php).
+
+CÓMO INSTALAR EN UN PC NUEVO
+----------------------------
+Opción A (desde esta carpeta):
+   1. Copiar toda esta carpeta al PC destino (o descargarla desde OneDrive).
+   2. Doble clic en "Instalar.bat".
+   3. ¡Listo! Busca "MiniMarket Pro" en el escritorio.
+
+Opción B ( portable):
+   1. Descomprimir MiniMarketPro-1.0-win64-portable.zip donde quieras.
+   2. Ejecutar MiniMarketPro.exe.
+
+REQUISITOS DEL PC
+-----------------
+- Windows 10 u 11 de 64 bits.
+- Nada más: el paquete incluye todo el .NET necesario (autocontenido).
+
+PRIMER USO
+----------
+   Usuario:      admin
+   Contraseña:   Admin.2026
+   (cajero / Cajero.2026 para el rol de cajero)
+   Se recomienda cambiar la contraseña desde Configuración después del primer ingreso.
+
+TUS DATOS (IMPORTANTE)
+----------------------
+Cada PC guarda su propia base de datos local en:
+   %LOCALAPPDATA%\MiniMarketPro\minimarketpro.db
+Los respaldos automáticos se guardan en:
+   Documentos\MiniMarketPro\Backups
+
+Al desinstalar NO se borran tus ventas ni el inventario.
+Si necesitas pasar los datos a otro PC: copia el archivo de respaldo
+(.db) y usa "Configuración → Restaurar respaldo" en el equipo nuevo.
+
+NOTA PARA EL FUTURO
+-------------------
+Esta versión funciona como equipo independiente (1 PC = 1 caja). Si más
+adelante necesitas que varias cajas compartan el mismo stock en tiempo
+real, se requiere una versión con servidor central (base de datos en red
+o en la nube) — el código está preparado para evolucionar a ello.

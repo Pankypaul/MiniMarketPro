@@ -1,0 +1,33 @@
+<Window x:Class="MiniMarketPro.Views.InputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiniMarket Pro"
+        WindowStartupLocation="CenterOwner"
+        SizeToContent="WidthAndHeight"
+        Width="380"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="20" ShadowDepth="4" Direction="270" Opacity="0.3" Color="#000000" />
+    </Window.Resources>
+
+    <Border Background="{DynamicResource SurfaceBrush}" CornerRadius="12" Padding="24,20"
+            Effect="{StaticResource CardShadow}" MinWidth="320">
+        <StackPanel>
+            <TextBlock x:Name="TitleText" Text="Título" FontFamily="Segoe UI" FontSize="16"
+                       FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,12" />
+            <TextBlock x:Name="PromptText" Text="Prompt" FontSize="13" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,10" />
+            <TextBox x:Name="ValueBox" Style="{DynamicResource BaseTextBox}" FontSize="15"
+                     KeyDown="OnKeyDown" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                <Button Content="Cancelar" Click="OnCancel" IsCancel="True"
+                        Style="{DynamicResource SecondaryButton}" Margin="0,0,8,0" Padding="16,8" />
+                <Button Content="Aceptar" Click="OnAccept" IsDefault="True"
+                        Style="{DynamicResource PrimaryButton}" Padding="16,8" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>
