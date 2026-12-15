@@ -5,6 +5,20 @@ Control de inventario, punto de venta, caja, clientes, proveedores, compras, rep
 
 ---
 
+## ⬇️ Descargar y usar (sin instalar nada)
+
+**Opción más fácil — llegar y usar:** no necesitas Visual Studio ni .NET.
+
+1. Descarga el ZIP: **[MiniMarketPro-1.0-win64-portable.zip](https://github.com/Pankypaul/MiniMarketPro/releases/latest/download/MiniMarketPro-1.0-win64-portable.zip)**
+2. Extrae la carpeta
+3. Abre **`MiniMarketPro.exe`**
+
+> Funciona en cualquier Windows 10/11 de 64 bits. Credenciales iniciales: `admin` / `Admin.2026`.
+
+Más versiones: [Releases](https://github.com/Pankypaul/MiniMarketPro/releases).
+
+---
+
 ## 🧱 Tecnologías
 
 | Componente | Tecnología |
@@ -43,16 +57,20 @@ MiniMarketPro/
 
 ## 🚀 Cómo ejecutar
 
-### Requisitos
-- Windows 10/11
-- **.NET 8 SDK** (incluye el runtime de escritorio de Windows al instalar el SDK con el workload "Desarrollo de escritorio de .NET")
-- Visual Studio 2022 (17.8+) con el workload **"Desarrollo de escritorio de .NET"** — recomendado
-  *(también funciona con `dotnet run` desde la línea de comandos)*
+### Opción A — Lista para usar (recomendada, sin complicaciones)
+1. Descarga **[MiniMarketPro-1.0-win64-portable.zip](https://github.com/Pankypaul/MiniMarketPro/releases/latest/download/MiniMarketPro-1.0-win64-portable.zip)**.
+2. Extrae la carpeta.
+3. Abre **`MiniMarketPro.exe`**. Listo.
 
-### Pasos
+> Si clonaste este repositorio, puedes hacer doble clic en **`Ejecutar MiniMarket Pro.bat`**: si falta el ejecutable, lo descargará automáticamente desde Releases la primera vez (necesita internet).
+
+### Opción B — Desde el código fuente (desarrolladores)
+**Requisitos:** Windows 10/11 + **.NET 8 SDK** + (opcional) Visual Studio 2022 con workload "Desarrollo de escritorio de .NET".
+
 1. Abrir `MiniMarketPro.sln` en Visual Studio 2022.
-2. Establecer `MiniMarketPro` (proyecto WPF) como proyecto de inicio.
+2. Establecer `MiniMarketPro` como proyecto de inicio.
 3. Compilar (`Ctrl+Shift+B`) y ejecutar (`F5`).
+   - O por consola: `dotnet run --project src/MiniMarketPro/MiniMarketPro.csproj`
 4. En la primera ejecución se crea automáticamente la base de datos con datos iniciales:
    - **Administrador:** `admin` / `Admin.2026`
    - **Cajero:** `cajero` / `Cajero.2026`
