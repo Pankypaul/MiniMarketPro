@@ -1,0 +1,29 @@
+<UserControl x:Class="MiniMarketPro.Views.LowStockView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MiniMarketPro.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800"
+             >
+
+    <UserControl.Resources>
+        <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.12" Color="#000000" />
+        <Style x:Key="LowStockCellStyle" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock Text="Productos con bajo stock" Style="{DynamicResource SectionTitle}" Margin="0,0,12,4" />
+            <TextBlock Text="Los siguientes productos tienen el stock por debajo del mínimo configurado."
+                       Style="{DynamicResource SectionSubtitle}" Margin="0,0,0,12" />
+            <Border Style="{DynamicResource Card}" Padding="12">
+                <TextBlock Text="No hay productos con stock bajo en este momento." FontSize="{DynamicResource AppFontSizeMedium}" Foreground="{DynamicResource TextSecondaryBrush}" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

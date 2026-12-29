@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     {
         [typeof(DashboardViewModel)] = typeof(DashboardView),
         [typeof(SalesViewModel)] = typeof(SalesView),
+        [typeof(LowStockViewModel)] = typeof(LowStockView),
         [typeof(CashViewModel)] = typeof(CashView),
         [typeof(ProductsViewModel)] = typeof(ProductsView),
         [typeof(CustomersViewModel)] = typeof(CustomersView),
