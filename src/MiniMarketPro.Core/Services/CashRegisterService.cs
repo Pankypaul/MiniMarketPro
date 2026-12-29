@@ -24,6 +24,8 @@ public class CashSummary
 {
     public decimal OpeningAmount { get; set; }
     public decimal CashSales { get; set; }
+    public decimal CardSales { get; set; }
+    public decimal TransferSales { get; set; }
     public decimal Incomes { get; set; }
     public decimal Withdrawals { get; set; }
     public decimal ExpectedAmount { get; set; }
@@ -139,15 +141,19 @@ public class CashRegisterService : ICashRegisterService
     }
 
     /// <summary>
-    /// Calcula el resumen de la sesión: ventas en efectivo, ingresos, retiros y saldo esperado.
+    /// Calcula el resumen de la sesión: ventas en efectivo, tarjeta, transferencia, ingresos, retiros y saldo esperado.
     /// </summary>
     public async Task<CashSummary> GetSessionSummaryAsync(CashRegister register, CancellationToken ct = default)
     {
         var from = register.OpenedAt;
         var to = register.ClosedAt ?? DateTime.Now.AddSeconds(1);
 
-        var sales = await _sales.SearchAsync(from, to, null, PaymentMethod.Cash, SaleStatus.Completed, null, ct);
-        var cashSales = sales.Sum(s => s.Total);
+        // Traemos todas las ventas del periodo (sin filtrar por método de pago)
+        var allSales = await _sales.SearchAsync(from, to, null, null, SaleStatus.Completed, null, ct);
+
+        var cashSales = allSales.Where(s => s.PaymentMethod == PaymentMethod.Cash).Sum(s => s.Total);
+        var cardSales = allSales.Where(s => s.PaymentMethod == PaymentMethod.Card).Sum(s => s.Total);
+        var transferSales = allSales.Where(s => s.PaymentMethod == PaymentMethod.Transfer).Sum(s => s.Total);
 
         var incomes = register.Movements
             .Where(m => m.Type == CashMovementType.Income)
@@ -157,12 +163,14 @@ public class CashRegisterService : ICashRegisterService
             .Where(m => m.Type == CashMovementType.Withdrawal)
             .Sum(m => m.Amount);
 
-        var expected = register.OpeningAmount + cashSales + incomes - withdrawals;
+        var expected = register.OpeningAmount + cashSales + cardSales + transferSales + incomes - withdrawals;
 
         return new CashSummary
         {
             OpeningAmount = register.OpeningAmount,
             CashSales = cashSales,
+            CardSales = cardSales,
+            TransferSales = transferSales,
             Incomes = incomes,
             Withdrawals = withdrawals,
             ExpectedAmount = expected,

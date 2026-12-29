@@ -39,6 +39,8 @@ public partial class CashViewModel : ObservableObject, INavigableViewModel
     // ==================== Saldos ====================
     [ObservableProperty] private decimal _openingAmount;
     [ObservableProperty] private decimal _cashSales;
+    [ObservableProperty] private decimal _cardSales;
+    [ObservableProperty] private decimal _transferSales;
     [ObservableProperty] private decimal _incomes;
     [ObservableProperty] private decimal _withdrawals;
     [ObservableProperty] private decimal _expectedAmount;
@@ -84,6 +86,8 @@ public partial class CashViewModel : ObservableObject, INavigableViewModel
 
         OpeningAmount = summary.OpeningAmount;
         CashSales = summary.CashSales;
+        CardSales = summary.CardSales;
+        TransferSales = summary.TransferSales;
         Incomes = summary.Incomes;
         Withdrawals = summary.Withdrawals;
         ExpectedAmount = summary.ExpectedAmount;
