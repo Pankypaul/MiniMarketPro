@@ -52,12 +52,12 @@
 
                 <StackPanel Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Bottom">
                     <TextBlock Text="DESDE" Style="{DynamicResource FieldLabel}" />
-                    <DatePicker SelectedDate="{Binding FromDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource BaseDatePicker}" Width="120" />
+                    <DatePicker SelectedDate="{Binding FromDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource BaseDatePicker}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Bottom">
                     <TextBlock Text="HASTA" Style="{DynamicResource FieldLabel}" />
-                    <DatePicker SelectedDate="{Binding ToDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource BaseDatePicker}" Width="120" />
+                    <DatePicker SelectedDate="{Binding ToDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Style="{DynamicResource BaseDatePicker}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Margin="0,0,12,0" VerticalAlignment="Bottom">
@@ -132,7 +132,7 @@
                         <DataGridTextColumn Header="Cliente" Binding="{Binding CustomerName}" Width="*" />
                         <DataGridTextColumn Header="Pago" Binding="{Binding PaymentMethodName}" Width="110" />
                         <DataGridTextColumn Header="Total" Binding="{Binding Total, Converter={StaticResource Currency}}" Width="110" />
-                        <DataGridTextColumn Header="Estado" Binding="{Binding StatusName}" Width="120" ElementStyle="{StaticResource HistoryCellStyle}" />
+                        <DataGridTextColumn Header="Estado" Binding="{Binding StatusName}" ElementStyle="{StaticResource HistoryCellStyle}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
