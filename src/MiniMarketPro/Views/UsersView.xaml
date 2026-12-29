@@ -23,8 +23,8 @@
                         Style="{DynamicResource PrimaryButton}" Margin="4,4,4,4" />
                 <Button Content="Editar" Command="{Binding EditUserCommand}"
                         Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4" />
-                <Button Content="Eliminar" Command="{Binding DeleteUserCommand}"
-                        Style="{DynamicResource DangerButton}" />
+                <Button Content="Deshabilitar" Command="{Binding ToggleUserActiveCommand}"
+                        Style="{DynamicResource DangerButton}" Margin="4,4,4,4" />
             </WrapPanel>
         </Grid>
 

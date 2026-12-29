@@ -207,4 +207,28 @@ public partial class UsersViewModel : ObservableObject, INavigableViewModel
             _dialogs.ShowError("No se pudo eliminar el usuario.", "Usuarios");
         }
     }
+
+    [RelayCommand]
+    private async Task ToggleUserActiveAsync()
+    {
+        if (SelectedUser is null)
+        {
+            _dialogs.ShowWarning("Selecciona un usuario de la lista.", "Usuarios");
+            return;
+        }
+
+        SelectedUser.IsActive = !SelectedUser.IsActive;
+
+        if (await _auth.UpdateUserAsync(SelectedUser))
+        {
+            _dialogs.ShowInfo($"Usuario {(SelectedUser.IsActive ? "activado" : "desactivado")} correctamente.", "Usuarios");
+            await LoadAsync();
+        }
+        else
+        {
+            // Revert the change if the update failed
+            SelectedUser.IsActive = !SelectedUser.IsActive;
+            _dialogs.ShowError("No se pudo actualizar el estado del usuario.", "Usuarios");
+        }
+    }
 }
