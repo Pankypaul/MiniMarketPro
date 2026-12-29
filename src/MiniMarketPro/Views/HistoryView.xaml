@@ -6,6 +6,10 @@
 
     <UserControl.Resources>
         <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.12" Color="#000000" />
+        <Style x:Key="HistoryCellStyle" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
     </UserControl.Resources>
 
     <DockPanel>
@@ -128,7 +132,7 @@
                         <DataGridTextColumn Header="Cliente" Binding="{Binding CustomerName}" Width="*" />
                         <DataGridTextColumn Header="Pago" Binding="{Binding PaymentMethodName}" Width="110" />
                         <DataGridTextColumn Header="Total" Binding="{Binding Total, Converter={StaticResource Currency}}" Width="110" />
-                        <DataGridTextColumn Header="Estado" Binding="{Binding StatusName}" Width="100" />
+                        <DataGridTextColumn Header="Estado" Binding="{Binding StatusName}" Width="120" ElementStyle="{StaticResource HistoryCellStyle}" />
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
