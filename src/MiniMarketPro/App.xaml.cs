@@ -1,3 +1,6 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.EntityFrameworkCore;
@@ -17,8 +20,30 @@ public partial class App : Application
     /// <summary>Proveedor de servicios global (inyección de dependencias).</summary>
     public static ServiceProvider? ServiceProvider { get; private set; }
 
+    /// <summary>Mutex nombrado que garantiza una sola instancia de MiniMarket Pro por usuario.</summary>
+    private const string InstanceMutexName = @"Local\MiniMarketPro_SingleInstance";
+    private static Mutex? _instanceMutex;
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr hWnd);
+
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Antes de abrir cualquier ventana o tocar la BD, verificar que no haya otra instancia.
+        if (!TryAcquireSingleInstance())
+        {
+            ActivateExistingInstance();
+            MessageBox.Show(
+                "MiniMarket Pro ya está abierto y funcionando.\n\n" +
+                "Solo se permite una instancia a la vez. Utiliza la ventana que ya está abierta.",
+                "MiniMarket Pro", MessageBoxButton.OK, MessageBoxImage.Information);
+            Shutdown(0);
+            return;
+        }
+
         base.OnStartup(e);
 
         DispatcherUnhandledException += OnDispatcherUnhandledException;
@@ -66,6 +91,69 @@ public partial class App : Application
             Shutdown(1);
             return;
         }
+    }
+
+    /// <summary>
+    /// Intenta tomar el mutex de instancia única. Devuelve true solo si esta es la primera instancia.
+    /// </summary>
+    private static bool TryAcquireSingleInstance()
+    {
+        try
+        {
+            var mutex = new Mutex(true, InstanceMutexName, out var createdNew);
+            if (!createdNew)
+            {
+                mutex.Dispose();
+                return false;
+            }
+            _instanceMutex = mutex;
+            return true;
+        }
+        catch (AbandonedMutexException)
+        {
+            // La instancia anterior cerró de forma abrupta: esta toma el control del mutex.
+            var mutex = new Mutex(false, InstanceMutexName);
+            mutex.WaitOne(0);
+            _instanceMutex = mutex;
+            return true;
+        }
+    }
+
+    /// <summary>Trae al frente la ventana de la instancia que ya está ejecutándose.</summary>
+    private static void ActivateExistingInstance()
+    {
+        try
+        {
+            var current = Process.GetCurrentProcess();
+            var existing = Process.GetProcessesByName(current.ProcessName)
+                .FirstOrDefault(p => p.Id != current.Id && p.MainWindowHandle != IntPtr.Zero);
+            if (existing is null) return;
+
+            ShowWindow(existing.MainWindowHandle, 9); // SW_RESTORE
+            SetForegroundWindow(existing.MainWindowHandle);
+        }
+        catch
+        {
+            // Best effort: el mensaje se muestra de todos modos.
+        }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try
+        {
+            if (_instanceMutex is not null)
+            {
+                _instanceMutex.ReleaseMutex();
+                _instanceMutex.Dispose();
+                _instanceMutex = null;
+            }
+        }
+        catch (ApplicationException)
+        {
+            // El mutex ya fue liberado o no pertenece a esta instancia.
+        }
+        base.OnExit(e);
     }
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
