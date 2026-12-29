@@ -26,11 +26,11 @@
             <Border Grid.Row="0" Background="{DynamicResource AccentBrush}" CornerRadius="12,12,0,0" Padding="16,12">
                 <DockPanel>
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
-                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                     <Button HorizontalAlignment="Right" Click="OnCancelClick" Width="30" Height="30"
                             Background="Transparent" BorderThickness="0" Foreground="White">
-                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
                     </Button>
                 </DockPanel>
             </Border>
@@ -76,10 +76,10 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Grid.Column="0" Text="Producto" FontFamily="Segoe UI"
-                                                       FontSize="11" FontWeight="SemiBold"
+                                                       FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                                        VerticalAlignment="Center" />
-                                            <Button Grid.Column="1" Content="Quitar" FontSize="10"
+                                            <Button Grid.Column="1" Content="Quitar" FontSize="{DynamicResource AppFontSizeSmall}"
                                                     Padding="8,3" Tag="{Binding}"
                                                     Click="OnRemoveProductClick"
                                                     Style="{DynamicResource SecondaryButton}" />
@@ -88,12 +88,12 @@
                                         <!-- Nombre -->
                                         <TextBlock Text="NOMBRE" Style="{DynamicResource FieldLabel}" Margin="0,2,0,2" />
                                         <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}"
-                                                 Style="{DynamicResource BaseTextBox}" FontSize="12" />
+                                                 Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeSmall}" />
 
                                         <!-- Descripción breve -->
                                         <TextBlock Text="DESCRIPCIÓN BREVE" Style="{DynamicResource FieldLabel}" Margin="0,6,0,2" />
                                         <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"
-                                                 Style="{DynamicResource BaseTextBox}" FontSize="12" />
+                                                 Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeSmall}" />
 
                                         <!-- Cantidad + Total -->
                                         <Grid Margin="0,6,0,0">
@@ -106,13 +106,13 @@
                                                 <TextBlock Text="CANTIDAD" Style="{DynamicResource FieldLabel}" Margin="0,0,0,2" />
                                                 <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="OnProductFieldChanged"
-                                                         Style="{DynamicResource BaseTextBox}" FontSize="12" />
+                                                         Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeSmall}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="2">
                                                 <TextBlock Text="TOTAL ($)" Style="{DynamicResource FieldLabel}" Margin="0,0,0,2" />
                                                 <TextBox Text="{Binding Total, UpdateSourceTrigger=PropertyChanged}"
                                                          TextChanged="OnProductFieldChanged"
-                                                         Style="{DynamicResource BaseTextBox}" FontSize="12" />
+                                                         Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeSmall}" />
                                             </StackPanel>
                                         </Grid>
                                     </StackPanel>
@@ -123,15 +123,15 @@
 
                     <!-- Agregar otro producto -->
                     <Button Content="+ Agregar otro producto" Click="OnAddProductClick"
-                            Style="{DynamicResource SecondaryButton}" Padding="0,9" FontSize="12" />
+                            Style="{DynamicResource SecondaryButton}" Padding="0,9" FontSize="{DynamicResource AppFontSizeSmall}" />
 
                     <!-- Total -->
                     <Separator Margin="0,14" Background="{DynamicResource BorderBrush}" />
                     <TextBlock Text="TOTAL DE LA COMPRA" Style="{DynamicResource FieldLabel}" />
-                    <TextBlock x:Name="TotalText" Text="$ 0" FontFamily="Segoe UI" FontSize="22"
+                    <TextBlock x:Name="TotalText" Text="$ 0" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeTitle}"
                                FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
 
-                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12"
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="{DynamicResource AppFontSizeSmall}"
                                TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
                 </StackPanel>
             </ScrollViewer>

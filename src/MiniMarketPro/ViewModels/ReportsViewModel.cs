@@ -45,7 +45,6 @@ public partial class ReportsViewModel : ObservableObject, INavigableViewModel
         "Ventas diarias",
         "Ventas mensuales",
         "Ventas anuales",
-        "Ganancias",
         "Productos más vendidos",
         "Productos menos vendidos",
         "Ventas por categoría",
@@ -63,7 +62,6 @@ public partial class ReportsViewModel : ObservableObject, INavigableViewModel
     public ObservableCollection<string> Headers { get; } = new();
 
     [ObservableProperty] private decimal _totalAmount;
-    [ObservableProperty] private decimal _totalProfit;
     [ObservableProperty] private int _resultCount;
     [ObservableProperty] private string _resultSummary = string.Empty;
 
@@ -79,7 +77,6 @@ public partial class ReportsViewModel : ObservableObject, INavigableViewModel
     {
         ResetTable();
         TotalAmount = 0m;
-        TotalProfit = 0m;
 
         switch (SelectedReportType)
         {
@@ -93,10 +90,6 @@ public partial class ReportsViewModel : ObservableObject, INavigableViewModel
 
             case "Ventas anuales":
                 await BuildYearlySalesAsync();
-                break;
-
-            case "Ganancias":
-                await BuildProfitReportAsync();
                 break;
 
             case "Productos más vendidos":
@@ -132,61 +125,37 @@ public partial class ReportsViewModel : ObservableObject, INavigableViewModel
 
     private async Task BuildDailySalesAsync()
     {
-        DefineColumns("Fecha", "Ventas", "Total", "Ganancia");
+        DefineColumns("Fecha", "Ventas", "Total");
 
         var data = await _reports.GetDailySalesAsync(FromDate, ToDate);
         foreach (var item in data)
         {
-            AddRow(item.Period, item.SalesCount.ToString(),
-                FormatHelper.Currency(item.Total), FormatHelper.Currency(item.Profit));
-
+            AddRow(item.Period, item.SalesCount.ToString(), FormatHelper.Currency(item.Total));
             TotalAmount += item.Total;
-            TotalProfit += item.Profit;
         }
     }
 
     private async Task BuildMonthlySalesAsync()
     {
-        DefineColumns("Mes", "Ventas", "Total", "Ganancia");
+        DefineColumns("Mes", "Ventas", "Total");
 
         var data = await _reports.GetMonthlySalesAsync(Year);
         foreach (var item in data)
         {
-            AddRow(item.Period, item.SalesCount.ToString(),
-                FormatHelper.Currency(item.Total), FormatHelper.Currency(item.Profit));
-
+            AddRow(item.Period, item.SalesCount.ToString(), FormatHelper.Currency(item.Total));
             TotalAmount += item.Total;
-            TotalProfit += item.Profit;
         }
     }
 
     private async Task BuildYearlySalesAsync()
     {
-        DefineColumns("Año", "Ventas", "Total", "Ganancia");
+        DefineColumns("Año", "Ventas", "Total");
 
         var data = await _reports.GetYearlySalesAsync();
         foreach (var item in data)
         {
-            AddRow(item.Period, item.SalesCount.ToString(),
-                FormatHelper.Currency(item.Total), FormatHelper.Currency(item.Profit));
-
+            AddRow(item.Period, item.SalesCount.ToString(), FormatHelper.Currency(item.Total));
             TotalAmount += item.Total;
-            TotalProfit += item.Profit;
-        }
-    }
-
-    private async Task BuildProfitReportAsync()
-    {
-        DefineColumns("Período", "Ventas", "Total", "Ganancia");
-
-        var daily = await _reports.GetDailySalesAsync(FromDate, ToDate);
-        foreach (var item in daily)
-        {
-            AddRow(item.Period, item.SalesCount.ToString(),
-                FormatHelper.Currency(item.Total), FormatHelper.Currency(item.Profit));
-
-            TotalAmount += item.Total;
-            TotalProfit += item.Profit;
         }
     }
 

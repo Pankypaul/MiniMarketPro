@@ -116,10 +116,10 @@
                             </Style>
                         </Button.Style>
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                            <TextBlock Text="&#xE71C;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}"
                                        VerticalAlignment="Center" Margin="0,0,7,0" />
                             <TextBlock Text="Filtros" VerticalAlignment="Center" />
-                            <TextBlock Text=" &#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="9"
+                            <TextBlock Text=" &#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}"
                                        VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
@@ -172,7 +172,6 @@
                     <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
                     <DataGridTextColumn Header="Categoría" Binding="{Binding CategoryName}" Width="110" />
                     <DataGridTextColumn Header="Marca" Binding="{Binding Brand}" Width="100" />
-                    <DataGridTextColumn Header="P. Compra" Binding="{Binding PurchasePrice, Converter={StaticResource Currency}}" Width="100" />
                     <DataGridTextColumn Header="P. Venta" Binding="{Binding SalePrice, Converter={StaticResource Currency}}" Width="100" />
                     <!-- Stock con insignia de color: verde = ok, naranja = bajo, rojo = sin stock -->
                         <DataGridTemplateColumn Header="Stock" Width="85">
@@ -182,7 +181,7 @@
                                             Background="{Binding StockStatus, Converter={StaticResource StockLevelBrush}}"
                                             HorizontalAlignment="Center"
                                             ToolTip="{Binding StockStatus, Converter={StaticResource StockLevelLabel}}">
-                                        <TextBlock Text="{Binding Stock}" FontSize="12" Foreground="White"
+                                        <TextBlock Text="{Binding Stock}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White"
                                                    HorizontalAlignment="Center" />
                                     </Border>
                                 </DataTemplate>

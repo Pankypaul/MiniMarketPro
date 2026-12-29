@@ -24,6 +24,13 @@ public partial class LoginWindow : Window
     {
         InitializeComponent();
 
+        // La ventana crece según el tamaño de letra, pero nunca se sale de la pantalla.
+        // Si el contenido excede la altura disponible, el ScrollViewer interno permite verlo todo.
+        var workArea = SystemParameters.WorkArea;
+        MaxHeight = Math.Max(360, workArea.Height - 40);
+        MaxWidth = Math.Max(360, workArea.Width - 40);
+        MinHeight = Math.Min(420, MaxHeight);
+
         _viewModel = provider.GetRequiredService<LoginViewModel>();
         DataContext = _viewModel;
 

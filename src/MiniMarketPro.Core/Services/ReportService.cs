@@ -106,7 +106,7 @@ public class ReportService : IReportService
             SalesTodayTotal = salesToday.Sum(s => s.Total),
             ProfitToday = salesToday.Sum(s => s.Profit),
             CashToday = salesToday.Where(s => s.PaymentMethod == PaymentMethod.Cash).Sum(s => s.Total),
-            CardToday = salesToday.Where(s => s.PaymentMethod is PaymentMethod.DebitCard or PaymentMethod.CreditCard)
+            CardToday = salesToday.Where(s => s.PaymentMethod is PaymentMethod.DebitCard or PaymentMethod.CreditCard or PaymentMethod.Card)
                 .Sum(s => s.Total),
             ActiveCustomers = await _db.Customers.CountAsync(c => c.IsActive, ct)
         };
@@ -334,14 +334,14 @@ public class ReportService : IReportService
             .ToListAsync(ct);
 
         return filas
-            .GroupBy(f => f.PaymentMethod)
+            .GroupBy(f => f.PaymentMethod is PaymentMethod.DebitCard or PaymentMethod.CreditCard or PaymentMethod.Card
+                ? PaymentMethod.Card : f.PaymentMethod)
             .Select(g => new GroupTotal
             {
                 Label = g.Key switch
                 {
                     PaymentMethod.Cash => "Efectivo",
-                    PaymentMethod.DebitCard => "Débito",
-                    PaymentMethod.CreditCard => "Crédito",
+                    PaymentMethod.Card => "Tarjeta",
                     PaymentMethod.Transfer => "Transferencia",
                     PaymentMethod.Qr => "QR",
                     _ => g.Key.ToString()

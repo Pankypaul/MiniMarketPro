@@ -27,11 +27,11 @@
             <Border Grid.Row="0" Background="{DynamicResource AccentBrush}" CornerRadius="12,12,0,0" Padding="16,12">
                 <DockPanel>
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
-                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                     <Button HorizontalAlignment="Right" Click="OnCloseClick" Width="30" Height="30"
                             Background="Transparent" BorderThickness="0" Foreground="White">
-                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
                     </Button>
                 </DockPanel>
             </Border>
@@ -46,17 +46,17 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="N° DE COMPRA" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="NumberText" FontSize="14" FontWeight="SemiBold"
+                        <TextBlock x:Name="NumberText" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="8,0,0,0">
                         <TextBlock Text="FECHA" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="DateText" FontSize="13"
+                        <TextBlock x:Name="DateText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="2" Margin="8,0,0,0">
                         <TextBlock Text="N° DOCUMENTO" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="InvoiceText" FontSize="13"
+                        <TextBlock x:Name="InvoiceText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                 </Grid>
@@ -71,12 +71,12 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
                         <TextBlock Text="PROVEEDOR" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="SupplierText" FontSize="13" FontWeight="SemiBold"
+                        <TextBlock x:Name="SupplierText" FontSize="{DynamicResource AppBaseFontSize}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Margin="8,0,0,0">
                         <TextBlock Text="REGISTRADA POR" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="UserText" FontSize="13"
+                        <TextBlock x:Name="UserText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                 </Grid>
@@ -87,7 +87,7 @@
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                     CornerRadius="8" Padding="0" ClipToBounds="True">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Margin="14,12" FontFamily="Segoe UI" FontSize="13"
+                    <TextBlock DockPanel.Dock="Top" Margin="14,12" FontFamily="Segoe UI" FontSize="{DynamicResource AppBaseFontSize}"
                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                Text="Productos comprados" />
                     <DataGrid x:Name="ItemsGrid" Style="{DynamicResource BaseDataGrid}"
@@ -118,11 +118,11 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0">
-                        <TextBlock Text="TOTAL DE LA COMPRA" FontSize="11"
+                        <TextBlock Text="TOTAL DE LA COMPRA" FontSize="{DynamicResource AppFontSizeSmall}"
                                    Foreground="{DynamicResource TextSecondaryBrush}" />
                         <TextBlock x:Name="TotalText" FontFamily="Segoe UI" FontSize="26" FontWeight="Bold"
                                    Foreground="{DynamicResource AccentBrush}" />
-                        <TextBlock x:Name="SummaryText" FontSize="11"
+                        <TextBlock x:Name="SummaryText" FontSize="{DynamicResource AppFontSizeSmall}"
                                    Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
                     </StackPanel>
                     <Button Grid.Column="1" Content="Cerrar" Click="OnCloseClick"

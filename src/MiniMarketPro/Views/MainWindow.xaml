@@ -39,9 +39,9 @@
                                RenderOptions.BitmapScalingMode="HighQuality" />
                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="MiniMarket" Foreground="White" FontFamily="Segoe UI"
-                                       FontSize="16" FontWeight="Bold" />
+                                       FontSize="{DynamicResource AppFontSizeLarge}" FontWeight="Bold" />
                             <TextBlock Text="Pro" Foreground="#7EA6F0" FontFamily="Segoe UI"
-                                       FontSize="12" Margin="1,-2,0,0" />
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Margin="1,-2,0,0" />
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
@@ -59,10 +59,10 @@
                         <DataTemplate>
                             <DockPanel>
                                 <TextBlock Text="{Binding Glyph}"
-                                           FontFamily="Segoe MDL2 Assets" FontSize="15"
+                                           FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeMedium}"
                                            VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="{Binding Title}"
-                                           FontFamily="Segoe UI" FontSize="14"
+                                           FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                            VerticalAlignment="Center" />
                             </DockPanel>
                         </DataTemplate>
@@ -72,10 +72,10 @@
                 <!-- Pie del menú -->
                 <Border DockPanel.Dock="Bottom" Padding="16,12" Background="#0A1220">
                     <StackPanel>
-                        <TextBlock Text="Sesión activa" FontSize="10" Foreground="#7C8BA5" />
-                        <TextBlock Text="{Binding UserDisplay}" FontSize="12" FontWeight="SemiBold"
+                        <TextBlock Text="Sesión activa" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="#7C8BA5" />
+                        <TextBlock Text="{Binding UserDisplay}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                    Foreground="White" TextTrimming="CharacterEllipsis" />
-                        <TextBlock Text="{Binding UserRole}" FontSize="11" Foreground="#7EA6F0" />
+                        <TextBlock Text="{Binding UserRole}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="#7EA6F0" />
                     </StackPanel>
                 </Border>
             </DockPanel>
@@ -88,9 +88,9 @@
             <DockPanel Margin="18,0,14,0">
                 <!-- Título del negocio -->
                 <StackPanel VerticalAlignment="Center" DockPanel.Dock="Left">
-                    <TextBlock Text="{Binding BusinessName}" FontFamily="Segoe UI" FontSize="15"
+                    <TextBlock Text="{Binding BusinessName}" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
-                    <TextBlock Text="Panel de control" FontSize="11"
+                    <TextBlock Text="Panel de control" FontSize="{DynamicResource AppFontSizeSmall}"
                                Foreground="{DynamicResource TextSecondaryBrush}" />
                 </StackPanel>
 
@@ -101,13 +101,13 @@
                     <Button Command="{Binding ShowAlertsCommand}" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Padding="8" Margin="4,0" ToolTip="Alertas de inventario">
                         <Grid>
-                            <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="16"
+                            <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeLarge}"
                                        Foreground="{DynamicResource TextSecondaryBrush}" />
                             <Border Background="{DynamicResource DangerBrush}" CornerRadius="8"
                                     MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Top"
                                     Margin="0,-4,-6,0"
                                     Visibility="{Binding AlertCount, Converter={StaticResource BoolToVisibility}}">
-                                <TextBlock Text="{Binding AlertCount}" FontSize="9" Foreground="White"
+                                <TextBlock Text="{Binding AlertCount}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                         </Grid>
@@ -141,13 +141,13 @@
                             Margin="8,0">
                         <StackPanel Orientation="Horizontal">
                             <Border Width="26" Height="26" CornerRadius="13" Background="#1F5CBF">
-                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}"
                                            Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding UserDisplay}" FontSize="12" FontWeight="SemiBold"
+                                <TextBlock Text="{Binding UserDisplay}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextPrimaryBrush}" />
-                                <TextBlock Text="{Binding UserRole}" FontSize="10"
+                                <TextBlock Text="{Binding UserRole}" FontSize="{DynamicResource AppFontSizeSmall}"
                                            Foreground="{DynamicResource TextSecondaryBrush}" />
                             </StackPanel>
                         </StackPanel>
@@ -155,11 +155,11 @@
 
                     <!-- Cerrar sesión -->
                     <Button Command="{Binding SignOutCommand}" Style="{DynamicResource SecondaryButton}"
-                            Padding="12,7" FontSize="12" Margin="8,0,0,0">
+                            Padding="12,7" FontSize="{DynamicResource AppFontSizeSmall}" Margin="8,0,0,0">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="12"
+                            <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}"
                                        Foreground="{DynamicResource TextSecondaryBrush}" />
-                            <TextBlock Text="Salir" FontSize="12" Margin="6,0,0,0"
+                            <TextBlock Text="Salir" FontSize="{DynamicResource AppFontSizeSmall}" Margin="6,0,0,0"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                         </StackPanel>
                     </Button>
@@ -175,10 +175,10 @@
         <Border Grid.Row="2" Grid.Column="1" Background="{DynamicResource SurfaceBrush}"
                 BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0">
             <DockPanel Margin="16,0">
-                <TextBlock Text="{Binding UserDisplay}" FontSize="11"
+                <TextBlock Text="{Binding UserDisplay}" FontSize="{DynamicResource AppFontSizeSmall}"
                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
                            DockPanel.Dock="Left" />
-                <TextBlock Text="{Binding CurrentTime, StringFormat='HH:mm:ss'}" FontSize="11"
+                <TextBlock Text="{Binding CurrentTime, StringFormat='HH:mm:ss'}" FontSize="{DynamicResource AppFontSizeSmall}"
                            Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center"
                            HorizontalAlignment="Right" />
             </DockPanel>
@@ -189,15 +189,15 @@
                     VerticalAlignment="Top" Margin="0,10,10,0" Panel.ZIndex="99">
             <Button x:Name="MinimizeButton" Click="OnMinimizeClick" Width="26" Height="26"
                     Background="Transparent" BorderThickness="0" Foreground="#D7DEEA">
-                <TextBlock Text="&#xE921;" FontFamily="Segoe MDL2 Assets" FontSize="10" />
+                <TextBlock Text="&#xE921;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
             </Button>
             <Button x:Name="MaximizeButton" Click="OnMaximizeClick" Width="26" Height="26"
                     Background="Transparent" BorderThickness="0" Foreground="#D7DEEA">
-                <TextBlock Text="&#xE922;" FontFamily="Segoe MDL2 Assets" FontSize="10" />
+                <TextBlock Text="&#xE922;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
             </Button>
             <Button x:Name="CloseButton" Click="OnCloseClick" Width="26" Height="26"
                     Background="Transparent" BorderThickness="0" Foreground="#D7DEEA">
-                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="10" />
+                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
             </Button>
         </StackPanel>
     </Grid>

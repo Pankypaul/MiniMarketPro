@@ -50,6 +50,12 @@ public partial class App : Application
             var businessSettings = settings.GetAsync().GetAwaiter().GetResult();
             var theme = scope.ServiceProvider.GetRequiredService<IThemeService>();
             theme.Apply(businessSettings.Theme);
+
+            // Aplicar tamaño de interfaz guardado
+            var uiPrefs = scope.ServiceProvider.GetRequiredService<IUiPreferencesService>();
+            uiPrefs.Load();
+            var savedScale = uiPrefs.Current.UiScalePercent;
+            Dispatcher.BeginInvoke(new Action(() => uiPrefs.ApplyScale(savedScale)));
         }
         catch (Exception ex)
         {

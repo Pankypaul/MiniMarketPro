@@ -48,8 +48,7 @@ public partial class ProductEditorWindow : Window
         CategoryCombo.SelectedValue = _product.CategoryId ?? 0;
         BrandBox.Text = _product.Brand;
 
-        // Los precios arrancan vacíos si son 0 (sin el "0" molesto) y con puntos de mil si tienen valor.
-        PurchasePriceBox.Text = Formatear(_product.PurchasePrice);
+        // El precio arranca vacío si es 0 (sin el "0" molesto) y con puntos de mil si tiene valor.
         SalePriceBox.Text = Formatear(_product.SalePrice);
 
         StockBox.Text = _product.Stock.ToString();
@@ -124,13 +123,12 @@ public partial class ProductEditorWindow : Window
             return;
         }
 
-        if (!FormatHelper.TryParseDecimal(PurchasePriceBox.Text, out var purchasePrice) ||
-            !FormatHelper.TryParseDecimal(SalePriceBox.Text, out var salePrice) ||
+        if (!FormatHelper.TryParseDecimal(SalePriceBox.Text, out var salePrice) ||
             !FormatHelper.TryParseInt(StockBox.Text, out var stock) ||
             !FormatHelper.TryParseInt(MinStockBox.Text, out var minStock) ||
             !FormatHelper.TryParseDecimal(TaxBox.Text, out var tax))
         {
-            ShowError("Revisa los valores numéricos (precios, stock, mínimo e IVA).");
+            ShowError("Revisa los valores numéricos (precio, stock, mínimo e IVA).");
             return;
         }
 
@@ -139,7 +137,6 @@ public partial class ProductEditorWindow : Window
         _product.Name = name;
         _product.CategoryId = CategoryCombo.SelectedValue is int categoryId && categoryId > 0 ? categoryId : null;
         _product.Brand = BrandBox.Text.Trim();
-        _product.PurchasePrice = purchasePrice;
         _product.SalePrice = salePrice;
         _product.Stock = stock;
         _product.MinStock = minStock;

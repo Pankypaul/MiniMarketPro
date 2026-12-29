@@ -223,7 +223,7 @@
                                     <DockPanel Background="Transparent">
                                         <TextBlock Text="&#xE70D;"
                                                    FontFamily="{DynamicResource IconFont}"
-                                                   FontSize="10"
+                                                   FontSize="{DynamicResource AppFontSizeSmall}"
                                                    Foreground="{DynamicResource TextSecondaryBrush}"
                                                    VerticalAlignment="Center"
                                                    HorizontalAlignment="Right"
@@ -304,7 +304,7 @@
                             <TextBlock x:Name="check"
                                        Text="&#xE73E;"
                                        FontFamily="{DynamicResource IconFont}"
-                                       FontSize="12"
+                                       FontSize="{DynamicResource AppFontSizeSmall}"
                                        Foreground="White"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
@@ -395,12 +395,19 @@
     </Style>
 
     <!-- ==================== Estilo implícito de DatePicker ==================== -->
+    <Style TargetType="DatePickerTextBox">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource TextPrimaryBrush}" />
+    </Style>
+
     <Style x:Key="BaseDatePicker" TargetType="DatePicker">
         <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource BaseFont}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{DynamicResource AppBaseFontSize}" />
     </Style>
 
 </ResourceDictionary>

@@ -75,7 +75,7 @@
             <DockPanel>
                 <Grid DockPanel.Dock="Bottom" Margin="16,8,16,12">
                     <TextBlock Text="{Binding TotalAmount, Converter={StaticResource Currency}, StringFormat='Total comprado: {0}'}"
-                               FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
+                               FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeLarge}" FontWeight="Bold"
                                Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" />
                 </Grid>
                 <DataGrid ItemsSource="{Binding Purchases}"

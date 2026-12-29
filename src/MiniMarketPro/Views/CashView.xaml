@@ -32,12 +32,12 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Sesión de caja" FontFamily="Segoe UI" FontSize="15"
+                                <TextBlock Text="Sesión de caja" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                            FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                            VerticalAlignment="Center" />
                                 <Border Grid.Column="1" CornerRadius="12" Padding="10,4"
                                         Background="{Binding IsCashOpen, Converter={StaticResource StockLevelBrush}}">
-                                    <TextBlock Text="{Binding StatusMessage}" FontSize="11" Foreground="White" />
+                                    <TextBlock Text="{Binding StatusMessage}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White" />
                                 </Border>
                             </Grid>
 
@@ -48,12 +48,12 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock Text="Apertura" Style="{DynamicResource FieldLabel}" />
-                                    <TextBlock Text="{Binding OpenedAtText}" FontSize="13"
+                                    <TextBlock Text="{Binding OpenedAtText}" FontSize="{DynamicResource AppBaseFontSize}"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="Abierta por" Style="{DynamicResource FieldLabel}" />
-                                    <TextBlock Text="{Binding OpenedByText}" FontSize="13"
+                                    <TextBlock Text="{Binding OpenedByText}" FontSize="{DynamicResource AppBaseFontSize}"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                 </StackPanel>
                             </Grid>
@@ -69,19 +69,19 @@
                                 <StackPanel>
                                     <TextBlock Text="Saldo inicial" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding OpeningAmount, Converter={StaticResource Currency}}"
-                                               FontSize="15" FontWeight="SemiBold"
+                                               FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="Ventas efectivo" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding CashSales, Converter={StaticResource Currency}}"
-                                               FontSize="15" FontWeight="SemiBold"
+                                               FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                                Foreground="#16A34A" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="Saldo esperado" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding ExpectedAmount, Converter={StaticResource Currency}}"
-                                               FontSize="15" FontWeight="SemiBold"
+                                               FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                                Foreground="{DynamicResource AccentBrush}" />
                                 </StackPanel>
                             </Grid>
@@ -95,17 +95,17 @@
                                 <StackPanel>
                                     <TextBlock Text="Ingresos" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding Incomes, Converter={StaticResource Currency}}"
-                                               FontSize="14" Foreground="#16A34A" />
+                                               FontSize="{DynamicResource AppFontSizeMedium}" Foreground="#16A34A" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1">
                                     <TextBlock Text="Retiros" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding Withdrawals, Converter={StaticResource Currency}}"
-                                               FontSize="14" Foreground="{DynamicResource DangerBrush}" />
+                                               FontSize="{DynamicResource AppFontSizeMedium}" Foreground="{DynamicResource DangerBrush}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="Diferencia" Style="{DynamicResource FieldLabel}" />
                                     <TextBlock Text="{Binding Difference, Converter={StaticResource Currency}}"
-                                               FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                               FontSize="{DynamicResource AppFontSizeMedium}" Foreground="{DynamicResource TextPrimaryBrush}" />
                                 </StackPanel>
                             </Grid>
                         </StackPanel>
@@ -116,7 +116,7 @@
                             Effect="{StaticResource CardShadow}">
                         <DockPanel>
                             <TextBlock DockPanel.Dock="Top" Text="Movimientos de la sesión"
-                                       FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold"
+                                       FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" Margin="16,14,16,10" />
                             <DataGrid ItemsSource="{Binding Movements}"
                                       Style="{DynamicResource BaseDataGrid}"
@@ -139,7 +139,7 @@
                     <Border Style="{DynamicResource Card}" Effect="{StaticResource CardShadow}"
                             Visibility="{Binding IsCashOpen, Converter={StaticResource InverseBoolToVisibility}}">
                         <StackPanel>
-                            <TextBlock Text="Abrir caja" FontFamily="Segoe UI" FontSize="15"
+                            <TextBlock Text="Abrir caja" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                        Margin="0,0,0,10" />
                             <TextBlock Text="SALDO INICIAL" Style="{DynamicResource FieldLabel}" />
@@ -147,7 +147,7 @@
                                      Text="{Binding OpeningAmountText, UpdateSourceTrigger=PropertyChanged}"
                                      TextChanged="OnAmountTextChanged"
                                      ToolTip="Escribe el monto: los puntos de mil se agregan solos (ej. 10.000)"
-                                     Style="{DynamicResource BaseTextBox}" FontSize="16" />
+                                     Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeLarge}" />
                             <Button Content="Abrir caja" Command="{Binding OpenCashCommand}"
                                     Style="{DynamicResource PrimaryButton}" Margin="0,14,0,0" Padding="0,12" />
                         </StackPanel>
@@ -157,7 +157,7 @@
                     <Border Style="{DynamicResource Card}" Margin="0,14,0,0" Effect="{StaticResource CardShadow}"
                             Visibility="{Binding IsCashOpen, Converter={StaticResource BoolToVisibility}}">
                         <StackPanel>
-                            <TextBlock Text="Registrar movimiento" FontFamily="Segoe UI" FontSize="15"
+                            <TextBlock Text="Registrar movimiento" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                        Margin="0,0,0,10" />
                             <TextBlock Text="MONTO" Style="{DynamicResource FieldLabel}" />
@@ -165,12 +165,12 @@
                                      Text="{Binding OperationAmountText, UpdateSourceTrigger=PropertyChanged}"
                                      TextChanged="OnAmountTextChanged"
                                      ToolTip="Escribe el monto: los puntos de mil se agregan solos (ej. 25.000)"
-                                     Style="{DynamicResource BaseTextBox}" FontSize="16" />
+                                     Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppFontSizeLarge}" />
                             <TextBlock Text="MOTIVO DEL MOVIMIENTO *" Style="{DynamicResource FieldLabel}" />
                             <TextBox Text="{Binding OperationReason}" Style="{DynamicResource BaseTextBox}"
                                      ToolTip="Obligatorio: explica a dónde va o de dónde viene este dinero" />
                             <TextBlock Text="Ejemplos: depósito al banco · pago de fletes · compra de insumos · devolución a cliente"
-                                       FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
                                        TextWrapping="Wrap" Margin="2,4,0,0" />
 
                             <Grid Margin="0,14,0,0">

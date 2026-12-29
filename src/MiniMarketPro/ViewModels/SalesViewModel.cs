@@ -53,10 +53,8 @@ public partial class SalesViewModel : ObservableObject, INavigableViewModel
         PaymentOptions = new ObservableCollection<PaymentOption>
         {
             new() { Label = "Efectivo", Value = PaymentMethod.Cash },
-            new() { Label = "Débito", Value = PaymentMethod.DebitCard },
-            new() { Label = "Crédito", Value = PaymentMethod.CreditCard },
-            new() { Label = "Transferencia", Value = PaymentMethod.Transfer },
-            new() { Label = "QR", Value = PaymentMethod.Qr }
+            new() { Label = "Tarjeta", Value = PaymentMethod.Card },
+            new() { Label = "Transferencia", Value = PaymentMethod.Transfer }
         };
     }
 

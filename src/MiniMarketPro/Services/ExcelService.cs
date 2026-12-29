@@ -36,7 +36,7 @@ public class ExcelService : IExcelService
         var ws = workbook.Worksheets.Add("Inventario");
 
         var headers = new[] { "Código", "Código de barras", "Nombre", "Categoría", "Marca",
-                              "Precio compra", "Precio venta", "Stock", "Stock mínimo", "IVA %", "Estado" };
+                              "Precio venta", "Stock", "Stock mínimo", "IVA %", "Estado" };
 
         for (var i = 0; i < headers.Length; i++)
             ws.Cell(1, i + 1).Value = headers[i];
@@ -49,12 +49,11 @@ public class ExcelService : IExcelService
             ws.Cell(row, 3).Value = p.Name;
             ws.Cell(row, 4).Value = p.Category?.Name ?? string.Empty;
             ws.Cell(row, 5).Value = p.Brand;
-            ws.Cell(row, 6).Value = p.PurchasePrice;
-            ws.Cell(row, 7).Value = p.SalePrice;
-            ws.Cell(row, 8).Value = p.Stock;
-            ws.Cell(row, 9).Value = p.MinStock;
-            ws.Cell(row, 10).Value = p.TaxRate;
-            ws.Cell(row, 11).Value = p.IsActive ? "Activo" : "Inactivo";
+            ws.Cell(row, 6).Value = p.SalePrice;
+            ws.Cell(row, 7).Value = p.Stock;
+            ws.Cell(row, 8).Value = p.MinStock;
+            ws.Cell(row, 9).Value = p.TaxRate;
+            ws.Cell(row, 10).Value = p.IsActive ? "Activo" : "Inactivo";
             row++;
         }
 

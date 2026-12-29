@@ -73,10 +73,8 @@ public partial class HistoryViewModel : ObservableObject, INavigableViewModel
     {
         new() { Label = "(Todos los pagos)", Value = null },
         new() { Label = "Efectivo", Value = PaymentMethod.Cash },
-        new() { Label = "Débito", Value = PaymentMethod.DebitCard },
-        new() { Label = "Crédito", Value = PaymentMethod.CreditCard },
-        new() { Label = "Transferencia", Value = PaymentMethod.Transfer },
-        new() { Label = "QR", Value = PaymentMethod.Qr }
+        new() { Label = "Tarjeta", Value = PaymentMethod.Card },
+        new() { Label = "Transferencia", Value = PaymentMethod.Transfer }
     };
 
     public ObservableCollection<User> Users { get; } = new();

@@ -59,7 +59,11 @@ public class SaleRepository : Repository<Sale>, ISaleRepository
         if (userId.HasValue)
             query = query.Where(s => s.UserId == userId);
 
-        if (paymentMethod.HasValue)
+        if (paymentMethod == PaymentMethod.Card)
+            query = query.Where(s => s.PaymentMethod == PaymentMethod.Card
+                || s.PaymentMethod == PaymentMethod.DebitCard
+                || s.PaymentMethod == PaymentMethod.CreditCard);
+        else if (paymentMethod.HasValue)
             query = query.Where(s => s.PaymentMethod == paymentMethod);
 
         if (status.HasValue)

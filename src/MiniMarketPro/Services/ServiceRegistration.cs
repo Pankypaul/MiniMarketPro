@@ -39,6 +39,7 @@ public static class ServiceRegistration
         services.AddSingleton<ILogService, LogService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IThemeService, ThemeService>();
+        services.AddSingleton<IUiPreferencesService, UiPreferencesService>();
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<IProductService, ProductService>();
         services.AddSingleton<ISalesService, SalesService>();

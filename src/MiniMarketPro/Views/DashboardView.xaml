@@ -31,17 +31,23 @@
         </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
-        <StackPanel>
+    <Grid Margin="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-            <!-- ==================== Encabezado ==================== -->
+        <!-- ==================== Encabezado ==================== -->
+        <StackPanel Grid.Row="0">
             <TextBlock Text="Panel del negocio" Style="{DynamicResource SectionTitle}" Margin="0,0,0,2" />
             <TextBlock Text="Así va tu minimarket hoy" Style="{DynamicResource SectionSubtitle}" Margin="0,0,0,14" />
+        </StackPanel>
 
             <!-- ==================== 5 tarjetas principales ==================== -->
-            <Grid Margin="0,0,0,14">
+        <Grid Grid.Row="1" Margin="0,0,0,14">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
@@ -53,7 +59,7 @@
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Border Width="30" Height="30" CornerRadius="8" Background="#1F5CBF">
-                                <TextBlock Text="&#xE8BF;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                <TextBlock Text="&#xE8BF;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeMedium}"
                                            Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <TextBlock Text="VENTAS DE HOY" Style="{DynamicResource KpiTitle}" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -65,28 +71,12 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Ganancia de hoy -->
+                <!-- Productos activos -->
                 <Border Grid.Column="1" Style="{DynamicResource Card}" Margin="4,0,4,0" Effect="{StaticResource CardShadow}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
-                            <Border Width="30" Height="30" CornerRadius="8" Background="#16A34A">
-                                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" FontSize="14"
-                                           Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                            <TextBlock Text="GANANCIA DE HOY" Style="{DynamicResource KpiTitle}" VerticalAlignment="Center" Margin="8,0,0,0" />
-                        </StackPanel>
-                        <TextBlock Text="{Binding ProfitToday, Converter={StaticResource Currency}}"
-                                   Style="{DynamicResource KpiValue}" Foreground="#16A34A" Margin="0,8,0,0" />
-                        <TextBlock Text="Lo que ganaste con las ventas" Style="{DynamicResource KpiHint}" Margin="0,2,0,0" />
-                    </StackPanel>
-                </Border>
-
-                <!-- Productos activos -->
-                <Border Grid.Column="2" Style="{DynamicResource Card}" Margin="4,0,4,0" Effect="{StaticResource CardShadow}">
-                    <StackPanel>
-                        <StackPanel Orientation="Horizontal">
                             <Border Width="30" Height="30" CornerRadius="8" Background="#0EA5E9">
-                                <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                <TextBlock Text="&#xE8B7;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeMedium}"
                                            Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <TextBlock Text="PRODUCTOS" Style="{DynamicResource KpiTitle}" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -97,11 +87,11 @@
                 </Border>
 
                 <!-- Stock bajo -->
-                <Border Grid.Column="3" Style="{DynamicResource Card}" Margin="4,0,4,0" Effect="{StaticResource CardShadow}">
+                <Border Grid.Column="2" Style="{DynamicResource Card}" Margin="4,0,4,0" Effect="{StaticResource CardShadow}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Border Width="30" Height="30" CornerRadius="8" Background="#D97706">
-                                <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeMedium}"
                                            Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <TextBlock Text="STOCK BAJO" Style="{DynamicResource KpiTitle}" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -112,11 +102,11 @@
                 </Border>
 
                 <!-- Sin stock -->
-                <Border Grid.Column="4" Style="{DynamicResource Card}" Margin="8,0,0,0" Effect="{StaticResource CardShadow}">
+                <Border Grid.Column="3" Style="{DynamicResource Card}" Margin="8,0,0,0" Effect="{StaticResource CardShadow}">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <Border Width="30" Height="30" CornerRadius="8" Background="#DC2626">
-                                <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                <TextBlock Text="&#xE711;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeMedium}"
                                            Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>
                             <TextBlock Text="SIN STOCK" Style="{DynamicResource KpiTitle}" VerticalAlignment="Center" Margin="8,0,0,0" />
@@ -127,8 +117,8 @@
                 </Border>
             </Grid>
 
-            <!-- ==================== Gráfico semanal + formas de pago ==================== -->
-            <Grid Margin="0,0,0,14">
+        <!-- ==================== Gráfico semanal + formas de pago ==================== -->
+        <Grid Grid.Row="2" Margin="0,0,0,14">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="2*" />
                     <ColumnDefinition Width="1*" />
@@ -140,7 +130,7 @@
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,4">
                             <TextBlock Text="Ventas de la semana" Style="{DynamicResource CardTitle}" />
                             <TextBlock Text="Cuánto vendiste cada día (hoy destacado en verde)"
-                                       FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
                         </StackPanel>
 
                         <ItemsControl ItemsSource="{Binding WeeklyChart}" Height="210" Margin="0,6,0,0">
@@ -154,7 +144,7 @@
                                     <StackPanel Width="70" VerticalAlignment="Bottom">
                                         <!-- Monto -->
                                         <TextBlock Text="{Binding Value, Converter={StaticResource Currency}}"
-                                                   FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
                                                    HorizontalAlignment="Center" Margin="0,0,0,3" />
                                         <!-- Barra (altura fija de zona; la barra crece desde abajo) -->
                                         <Grid Height="150" VerticalAlignment="Bottom">
@@ -175,12 +165,12 @@
                                             </Rectangle>
                                         </Grid>
                                         <!-- Día -->
-                                        <TextBlock Text="{Binding Label}" FontSize="11" FontWeight="SemiBold"
+                                        <TextBlock Text="{Binding Label}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                                    Foreground="{DynamicResource TextPrimaryBrush}"
                                                    HorizontalAlignment="Center" Margin="0,6,0,0" />
                                         <!-- Cantidad de ventas -->
                                         <TextBlock Text="{Binding Count, StringFormat='{}{0} ventas'}"
-                                                   FontSize="9" Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
                                                    HorizontalAlignment="Center" />
                                     </StackPanel>
                                 </DataTemplate>
@@ -199,23 +189,23 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Efectivo" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Efectivo" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextPrimaryBrush}" />
                             <TextBlock Grid.Column="1" Text="{Binding CashToday, Converter={StaticResource Currency}}"
-                                       FontSize="12" FontWeight="SemiBold" Foreground="#16A34A" />
+                                       FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold" Foreground="#16A34A" />
                         </Grid>
                         <Grid Margin="0,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Tarjetas" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Tarjetas" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextPrimaryBrush}" />
                             <TextBlock Grid.Column="1" Text="{Binding CardToday, Converter={StaticResource Currency}}"
-                                       FontSize="12" FontWeight="SemiBold" Foreground="#0EA5E9" />
+                                       FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold" Foreground="#0EA5E9" />
                         </Grid>
 
                         <Separator Margin="0,12" Background="{DynamicResource BorderBrush}" />
 
-                        <TextBlock Text="Los más vendidos del mes" FontSize="11" FontWeight="SemiBold"
+                        <TextBlock Text="Los más vendidos del mes" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
 
                         <ItemsControl ItemsSource="{Binding TopProducts}">
@@ -226,9 +216,9 @@
                                             <ColumnDefinition Width="*" />
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="{Binding Name}" FontSize="11" TextTrimming="CharacterEllipsis"
+                                        <TextBlock Text="{Binding Name}" FontSize="{DynamicResource AppFontSizeSmall}" TextTrimming="CharacterEllipsis"
                                                    Foreground="{DynamicResource TextPrimaryBrush}" />
-                                        <TextBlock Grid.Column="1" FontSize="10"
+                                        <TextBlock Grid.Column="1" FontSize="{DynamicResource AppFontSizeSmall}"
                                                    Foreground="{DynamicResource TextSecondaryBrush}">
                                             <Run Text="{Binding QuantitySold, Mode=OneWay}" />
                                             <Run Text=" u." />
@@ -241,39 +231,89 @@
                 </Border>
             </Grid>
 
-            <!-- ==================== Alertas + últimas ventas ==================== -->
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1*" />
-                    <ColumnDefinition Width="2*" />
-                </Grid.ColumnDefinitions>
+        <!-- ==================== Alertas + últimas ventas ==================== -->
+        <Grid Grid.Row="3" MinHeight="220">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
 
                 <!-- Alertas -->
                 <Border Grid.Column="0" Style="{DynamicResource Card}" Margin="0,0,12,0" Effect="{StaticResource CardShadow}">
-                    <StackPanel>
-                        <TextBlock Text="Cosas que revisar" Style="{DynamicResource CardTitle}" Margin="0,0,0,12" />
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Cosas que revisar" Style="{DynamicResource CardTitle}" Margin="0,0,0,12" />
 
-                        <ItemsControl ItemsSource="{Binding Alerts}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border CornerRadius="6" Padding="10,8" Margin="0,3"
-                                            Background="{DynamicResource SurfaceAltBrush}">
-                                        <StackPanel>
-                                            <TextBlock Text="{Binding ProductName}" FontSize="12" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource TextPrimaryBrush}" />
-                                            <TextBlock Text="{Binding Message}" FontSize="11" TextWrapping="Wrap"
-                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <ItemsControl ItemsSource="{Binding Alerts}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border CornerRadius="6" Padding="10,8" Margin="0,3" BorderThickness="5,0,0,0">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Background" Value="#FFF7ED" />
+                                                        <Setter Property="BorderBrush" Value="#F59E0B" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding LevelName}" Value="Crítico">
+                                                                <Setter Property="Background" Value="#FEE2E2" />
+                                                                <Setter Property="BorderBrush" Value="#DC2626" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding LevelName}" Value="Advertencia">
+                                                                <Setter Property="Background" Value="#FFFBEB" />
+                                                                <Setter Property="BorderBrush" Value="#F59E0B" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                                        <TextBlock Text="{Binding LevelName}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="Bold"
+                                                                   Margin="0,0,8,0" VerticalAlignment="Center">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="#B45309" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding LevelName}" Value="Crítico">
+                                                                            <Setter Property="Foreground" Value="#DC2626" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding LevelName}" Value="Advertencia">
+                                                                            <Setter Property="Foreground" Value="#D97706" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding ProductName}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
+                                                                   Foreground="#1F2937" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Message}" FontSize="{DynamicResource AppFontSizeSmall}" TextWrapping="Wrap">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#92400E" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding LevelName}" Value="Crítico">
+                                                                        <Setter Property="Foreground" Value="#991B1B" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding LevelName}" Value="Advertencia">
+                                                                        <Setter Property="Foreground" Value="#92400E" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
 
-                        <TextBlock Text="¡Todo en orden! No hay productos por reponer."
-                                   FontSize="11" FontStyle="Italic"
-                                   Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0"
-                                   Visibility="{Binding HasAlerts, Converter={StaticResource InverseBoolToVisibility}}" />
-                    </StackPanel>
+                                <TextBlock Text="¡Todo en orden! No hay productos por reponer."
+                                           FontSize="{DynamicResource AppFontSizeSmall}" FontStyle="Italic"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,8,0,0"
+                                           Visibility="{Binding HasAlerts, Converter={StaticResource InverseBoolToVisibility}}" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
                 </Border>
 
                 <!-- Últimas ventas -->
@@ -281,7 +321,7 @@
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                             <TextBlock Text="Últimas ventas" Style="{DynamicResource CardTitle}" />
-                            <TextBlock Text="Las ventas más recientes de tu caja" FontSize="10"
+                            <TextBlock Text="Las ventas más recientes de tu caja" FontSize="{DynamicResource AppFontSizeSmall}"
                                        Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
                         </StackPanel>
 
@@ -299,7 +339,6 @@
                         </DataGrid>
                     </DockPanel>
                 </Border>
-            </Grid>
-        </StackPanel>
-    </ScrollViewer>
+        </Grid>
+    </Grid>
 </UserControl>

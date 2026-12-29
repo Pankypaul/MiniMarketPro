@@ -1,6 +1,8 @@
 <Application x:Class="MiniMarketPro.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:grid="clr-namespace:System.Windows;assembly=PresentationFramework"
              xmlns:converters="clr-namespace:MiniMarketPro.Converters"
              StartupUri="Views/LoginWindow.xaml">
 
@@ -11,6 +13,17 @@
                 <ResourceDictionary Source="Resources/Themes/Light.xaml" />
                 <ResourceDictionary Source="Resources/Controls.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Tamaños de fuente base (el servicio de preferencias los ajusta) -->
+            <sys:Double x:Key="AppBaseFontSize">13</sys:Double>
+            <sys:Double x:Key="AppFontSizeSmall">11</sys:Double>
+            <sys:Double x:Key="AppFontSizeMedium">14</sys:Double>
+            <sys:Double x:Key="AppFontSizeLarge">16</sys:Double>
+            <sys:Double x:Key="AppFontSizeTitle">22</sys:Double>
+
+            <!-- Ancho del panel de cobro de Vender (crece con la escala de texto) -->
+            <grid:GridLength x:Key="SalesRightPanelWidth">440</grid:GridLength>
+            <sys:Double x:Key="SalesResultsMaxHeight">180</sys:Double>
 
             <!-- Convertidores globales -->
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />

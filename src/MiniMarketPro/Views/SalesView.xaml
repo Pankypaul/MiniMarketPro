@@ -14,8 +14,8 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" MinWidth="420" />
-            <ColumnDefinition Width="400" />
+            <ColumnDefinition Width="*" MinWidth="340" />
+            <ColumnDefinition Width="{DynamicResource SalesRightPanelWidth}" />
         </Grid.ColumnDefinitions>
 
         <!-- ==================== Encabezado ==================== -->
@@ -37,16 +37,16 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="CARRITO DE COMPRA" FontFamily="Segoe UI" FontSize="15"
+                        <TextBlock Text="CARRITO DE COMPRA" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                    FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                         <Border Margin="10,0,0,0" Background="{DynamicResource AccentBrush}" CornerRadius="10"
                                 Padding="8,2" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding ItemCount, StringFormat='{}{0} ítems'}" FontSize="11"
+                            <TextBlock Text="{Binding ItemCount, StringFormat='{}{0} ítems'}" FontSize="{DynamicResource AppFontSizeSmall}"
                                        Foreground="White" />
                         </Border>
                     </StackPanel>
                     <Button Grid.Column="2" Content="Vaciar carrito" Command="{Binding ClearCartCommand}"
-                            Style="{DynamicResource SecondaryButton}" Padding="12,6" FontSize="11" />
+                            Style="{DynamicResource SecondaryButton}" Padding="12,6" FontSize="{DynamicResource AppFontSizeSmall}" />
                 </Grid>
 
                 <!-- Tabla del carrito -->
@@ -61,40 +61,54 @@
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Producto" Binding="{Binding Description}" Width="*"
                                             IsReadOnly="True" />
-                        <DataGridTextColumn Header="Cantidad" Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
-                                            Width="90">
-                            <DataGridTextColumn.ElementStyle>
-                                <Style TargetType="TextBlock">
-                                    <Setter Property="HorizontalAlignment" Value="Center" />
-                                </Style>
-                            </DataGridTextColumn.ElementStyle>
-                        </DataGridTextColumn>
+                        <DataGridTemplateColumn Header="Cantidad" Width="170" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2">
+                                        <Button Command="{Binding DataContext.DecreaseQuantityCommand,
+                                                                       RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{DynamicResource SecondaryButton}"
+                                                    Padding="8,2" FontSize="{DynamicResource AppBaseFontSize}" Content="−" Margin="0,0,4,0"
+                                                    ToolTip="Quitar una unidad" />
+                                        <TextBox Text="{Binding Quantity, Mode=OneWay}"
+                                                 Width="52" Height="28"
+                                                 HorizontalContentAlignment="Center"
+                                                 VerticalContentAlignment="Center"
+                                                 FontSize="{DynamicResource AppBaseFontSize}" FontWeight="SemiBold"
+                                                 Style="{DynamicResource BaseTextBox}"
+                                                 Padding="2"
+                                                 ToolTip="Escribe la cantidad y presiona Enter"
+                                                 GotKeyboardFocus="OnQuantityGotKeyboardFocus"
+                                                 MouseDoubleClick="OnQuantityMouseDoubleClick"
+                                                 LostFocus="OnQuantityLostFocus"
+                                                 KeyDown="OnQuantityKeyDown" />
+                                        <Button Command="{Binding DataContext.IncreaseQuantityCommand,
+                                                                       RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{DynamicResource SecondaryButton}"
+                                                    Padding="8,2" FontSize="{DynamicResource AppBaseFontSize}" Content="+" Margin="4,0,0,0"
+                                                    ToolTip="Agregar una unidad" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn Header="Precio unit."
                                             Binding="{Binding UnitPrice, Converter={StaticResource Currency}}"
                                             Width="120" IsReadOnly="True" />
                         <DataGridTextColumn Header="Total línea"
                                             Binding="{Binding LineTotal, Converter={StaticResource Currency}}"
                                             Width="130" IsReadOnly="True" />
-                        <DataGridTemplateColumn Header="Acciones" Width="120" IsReadOnly="True">
+                        <DataGridTemplateColumn Header="Quitar" Width="70" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <Button Command="{Binding DataContext.DecreaseQuantityCommand,
-                                                                       RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{DynamicResource SecondaryButton}"
-                                                    Padding="6,2" FontSize="11" Content="−" Margin="0,0,3,0" />
-                                        <Button Command="{Binding DataContext.IncreaseQuantityCommand,
-                                                                       RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{DynamicResource SecondaryButton}"
-                                                    Padding="6,2" FontSize="11" Content="+" Margin="3,0,3,0" />
-                                        <Button Command="{Binding DataContext.RemoveFromCartCommand,
-                                                                       RelativeSource={RelativeSource AncestorType=DataGrid}}"
-                                                    CommandParameter="{Binding}"
-                                                    Style="{DynamicResource DangerButton}"
-                                                    Padding="6,2" FontSize="10" Content="✕" Margin="3,0,0,0" />
-                                    </StackPanel>
+                                    <Button Command="{Binding DataContext.RemoveFromCartCommand,
+                                                                   RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{DynamicResource DangerButton}"
+                                                Padding="8,2" FontSize="{DynamicResource AppFontSizeSmall}" Content="✕"
+                                                ToolTip="Quitar producto del carrito"
+                                                HorizontalAlignment="Center" />
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
@@ -106,12 +120,13 @@
 <!-- ==================== Panel derecho: búsqueda + cobro ==================== -->
         <Border Grid.Row="1" Grid.Column="1" Style="{DynamicResource Card}"
                 Margin="8,0,0,0" Effect="{StaticResource CardShadow}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />   <!-- Escáner + búsqueda (lado a lado) -->
-                    <RowDefinition Height="*" />      <!-- Resultados (ocupa el espacio libre) -->
-                    <RowDefinition Height="Auto" />   <!-- Estado de caja -->
-                    <RowDefinition Height="Auto" />   <!-- Totales y pago (SIEMPRE visibles) -->
+                    <RowDefinition Height="Auto" />                 <!-- Escáner + búsqueda (lado a lado) -->
+                    <RowDefinition Height="*" MinHeight="90" />     <!-- Resultados (ocupa el espacio libre) -->
+                    <RowDefinition Height="Auto" />                 <!-- Estado de caja -->
+                    <RowDefinition Height="Auto" />                 <!-- Totales y pago -->
                 </Grid.RowDefinitions>
 
                 <!-- Escáner + búsqueda en una sola fila -->
@@ -133,7 +148,7 @@
                             <TextBox x:Name="BarcodeTextBox"
                                      Text="{Binding BarcodeInput, UpdateSourceTrigger=PropertyChanged}"
                                      Style="{DynamicResource BaseTextBox}"
-                                     FontSize="13" Padding="10,8">
+                                     FontSize="{DynamicResource AppBaseFontSize}" Padding="10,8">
                                 <TextBox.InputBindings>
                                     <KeyBinding Key="Enter" Command="{Binding ScanBarcodeCommand}" />
                                 </TextBox.InputBindings>
@@ -168,16 +183,17 @@
                 </Grid>
 
                 <!-- Resultados (filtran mientras escribes) -->
-                <Grid Grid.Row="1" Margin="0,0,0,8">
+                <Grid Grid.Row="1" Margin="0,0,0,8" ClipToBounds="True">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    <TextBlock Text="RESULTADOS · doble clic para agregar" FontSize="10"
+                    <TextBlock Text="RESULTADOS · doble clic para agregar" FontSize="{DynamicResource AppFontSizeSmall}"
                                Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
                     <ListBox Grid.Row="1" ItemsSource="{Binding SearchResults}"
                              SelectedItem="{Binding SelectedSearchResult}"
                              Background="Transparent" BorderThickness="0"
+                             MaxHeight="{DynamicResource SalesResultsMaxHeight}"
                              MouseDoubleClick="OnProductsMouseDoubleClick"
                              ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemContainerStyle>
@@ -196,20 +212,20 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
                                         <StackPanel Grid.Column="0">
-                                            <TextBlock Text="{Binding Name}" FontSize="11" FontWeight="SemiBold"
+                                            <TextBlock Text="{Binding Name}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
                                                        TextTrimming="CharacterEllipsis"
                                                        Foreground="{DynamicResource TextPrimaryBrush}" />
-                                            <TextBlock Text="{Binding Code}" FontSize="9"
+                                            <TextBlock Text="{Binding Code}" FontSize="{DynamicResource AppFontSizeSmall}"
                                                        Foreground="{DynamicResource TextSecondaryBrush}" />
                                         </StackPanel>
                                         <TextBlock Grid.Column="1" VerticalAlignment="Center"
                                                    Text="{Binding SalePrice, Converter={StaticResource Currency}}"
-                                                   FontSize="12" FontWeight="Bold" Margin="8,0"
+                                                   FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="Bold" Margin="8,0"
                                                    Foreground="{DynamicResource AccentBrush}" />
                                         <Border Grid.Column="2" VerticalAlignment="Center" CornerRadius="8"
                                                 Padding="6,1" Margin="4,0,0,0"
                                                 Background="{Binding StockStatus, Converter={StaticResource StockLevelBrush}}">
-                                            <TextBlock Text="{Binding Stock}" FontSize="10" Foreground="White" />
+                                            <TextBlock Text="{Binding Stock}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White" />
                                         </Border>
                                     </Grid>
                                 </Border>
@@ -221,7 +237,7 @@
                 <!-- Estado de caja -->
                 <Border Grid.Row="2" CornerRadius="6" Padding="8,6" Margin="0,0,0,8"
                         Background="{DynamicResource SurfaceAltBrush}">
-                    <TextBlock Text="{Binding CashStatusMessage}" FontSize="11" TextWrapping="Wrap"
+                    <TextBlock Text="{Binding CashStatusMessage}" FontSize="{DynamicResource AppFontSizeSmall}" TextWrapping="Wrap"
                                Foreground="{Binding IsCashOpen, Converter={StaticResource StockLevelBrush}}" />
                 </Border>
 
@@ -234,19 +250,19 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="Subtotal" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            <TextBlock Text="Subtotal" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}" />
                             <TextBlock Grid.Column="1" Text="{Binding Subtotal, Converter={StaticResource Currency}}"
-                                       FontSize="11" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextPrimaryBrush}" />
                         </Grid>
                         <Grid Margin="0,3">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBlock Text="TOTAL A PAGAR" FontSize="12" FontWeight="Bold"
+                            <TextBlock Text="TOTAL A PAGAR" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="Bold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
                             <TextBlock Grid.Column="1" Text="{Binding Total, Converter={StaticResource Currency}}"
-                                       FontFamily="Segoe UI" FontSize="20" FontWeight="Bold"
+                                       FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeLarge}" FontWeight="Bold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                         </Grid>
 
@@ -273,11 +289,11 @@
                                 <TextBox Text="{Binding AmountPaidText, UpdateSourceTrigger=PropertyChanged}"
                                          TextChanged="OnAmountPaidTextChanged"
                                          ToolTip="Escribe el monto: los puntos de mil se agregan solos"
-                                         Style="{DynamicResource BaseTextBox}" FontSize="13" HorizontalAlignment="Stretch" />
+                                         Style="{DynamicResource BaseTextBox}" FontSize="{DynamicResource AppBaseFontSize}" HorizontalAlignment="Stretch" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Margin="10,0,0,0">
                                 <TextBlock Text="VUELTO" Style="{DynamicResource FieldLabel}" Margin="0,0,0,2" />
-                                <TextBlock Text="{Binding ChangeText}" FontFamily="Segoe UI" FontSize="20" FontWeight="Bold"
+                                <TextBlock Text="{Binding ChangeText}" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeLarge}" FontWeight="Bold"
                                            Foreground="#16A34A" />
                             </StackPanel>
                         </Grid>
@@ -287,13 +303,14 @@
                                 IsEnabled="{Binding CanConfirmSale}"
                                 ToolTip="Requiere productos en el carrito, método de pago y caja abierta"
                                 Style="{DynamicResource PrimaryButton}"
-                                Padding="0,12" FontSize="14" Margin="0,10,0,0" />
+                                Padding="0,12" FontSize="{DynamicResource AppFontSizeMedium}" Margin="0,10,0,0" />
                         <Button Content="Nueva venta" Command="{Binding NewSaleCommand}"
                                 Style="{DynamicResource SecondaryButton}"
-                                Padding="0,7" FontSize="11" Margin="0,5,0,0" />
+                                Padding="0,7" FontSize="{DynamicResource AppFontSizeSmall}" Margin="0,5,0,0" />
                     </StackPanel>
                 </Border>
             </Grid>
+            </ScrollViewer>
         </Border>
     </Grid>
 </UserControl>

@@ -65,8 +65,7 @@ public class Sale
     public string PaymentMethodName => PaymentMethod switch
     {
         PaymentMethod.Cash => "Efectivo",
-        PaymentMethod.DebitCard => "Débito",
-        PaymentMethod.CreditCard => "Crédito",
+        PaymentMethod.DebitCard or PaymentMethod.CreditCard or PaymentMethod.Card => "Tarjeta",
         PaymentMethod.Transfer => "Transferencia",
         PaymentMethod.Qr => "QR",
         _ => PaymentMethod.ToString()

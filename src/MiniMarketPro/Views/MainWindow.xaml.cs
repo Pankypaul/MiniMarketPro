@@ -2,7 +2,9 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using Microsoft.Extensions.DependencyInjection;
+using MiniMarketPro.Services;
 using MiniMarketPro.ViewModels;
 
 namespace MiniMarketPro.Views;
@@ -53,6 +55,11 @@ public partial class MainWindow : Window
 
             // Muestra la vista inicial por si el cambio se produjo antes de suscribirse.
             ShowView(_viewModel.CurrentView);
+
+            // Aplica el tamaño de interfaz guardado.
+            var uiPrefs = App.ServiceProvider?.GetService<IUiPreferencesService>();
+            if (uiPrefs != null)
+                uiPrefs.ApplyScale(uiPrefs.Current.UiScalePercent);
         };
     }
 
@@ -101,6 +108,13 @@ public partial class MainWindow : Window
     private void OnDragAreaMouseDown(object sender, MouseButtonEventArgs e)
     {
         if (e.Handled) return;            // clic sobre un botón/control: no arrastrar
+
+        // Nunca iniciar arrastre desde el menú lateral ni desde botones:
+        // el arrastre interceptaba el clic y podía mover o maximizar la ventana.
+        if (e.OriginalSource is DependencyObject origin &&
+            (FindVisualAncestor<ListBoxItem>(origin) is not null ||
+             FindVisualAncestor<Button>(origin) is not null))
+            return;
 
         // Doble clic en la barra superior: maximizar / restaurar
         if (e.ClickCount == 2)
@@ -159,6 +173,17 @@ public partial class MainWindow : Window
                 e.Handled = true;
             }
         }
+    }
+
+    private static T? FindVisualAncestor<T>(DependencyObject element) where T : DependencyObject
+    {
+        var current = VisualTreeHelper.GetParent(element);
+        while (current is not null)
+        {
+            if (current is T match) return match;
+            current = VisualTreeHelper.GetParent(current);
+        }
+        return null;
     }
 
     private static T? FindVisualChild<T>(DependencyObject parent, Func<T, bool> predicate)

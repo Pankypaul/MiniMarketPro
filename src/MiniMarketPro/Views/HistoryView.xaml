@@ -16,7 +16,7 @@
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                <TextBlock Text="Historial de ventas" Style="{DynamicResource SectionTitle}" />
+                <TextBlock Text="Historial Ventas" Style="{DynamicResource SectionTitle}" />
                 <TextBlock Text="{Binding ResultCount, StringFormat='{}{0} ventas encontradas'}"
                            Style="{DynamicResource SectionSubtitle}" />
             </StackPanel>
@@ -102,11 +102,20 @@
         <!-- ==================== Tabla ==================== -->
         <Border Style="{DynamicResource Card}" Padding="0" Effect="{StaticResource CardShadow}">
             <DockPanel>
-                <Grid DockPanel.Dock="Bottom" Margin="16,8,16,12">
-                    <TextBlock Text="{Binding TotalAmount, Converter={StaticResource Currency}, StringFormat='Total vendido: {0}'}"
-                               FontFamily="Segoe UI" FontSize="16" FontWeight="Bold"
-                               Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Right" />
-                </Grid>
+                <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceAltBrush}"
+                        CornerRadius="0,0,8,8" Padding="12,8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="TOTAL VENDIDO" Style="{DynamicResource FieldLabel}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding TotalAmount, Converter={StaticResource Currency}}"
+                                   FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeLarge}" FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
                 <DataGrid ItemsSource="{Binding Sales}"
                           SelectedItem="{Binding SelectedSale}"
                           Style="{DynamicResource BaseDataGrid}"
@@ -119,7 +128,6 @@
                         <DataGridTextColumn Header="Cliente" Binding="{Binding CustomerName}" Width="*" />
                         <DataGridTextColumn Header="Pago" Binding="{Binding PaymentMethodName}" Width="110" />
                         <DataGridTextColumn Header="Total" Binding="{Binding Total, Converter={StaticResource Currency}}" Width="110" />
-                        <DataGridTextColumn Header="Ganancia" Binding="{Binding Profit, Converter={StaticResource Currency}}" Width="110" />
                         <DataGridTextColumn Header="Estado" Binding="{Binding StatusName}" Width="100" />
                     </DataGrid.Columns>
                 </DataGrid>

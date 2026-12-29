@@ -331,13 +331,13 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
         var rows = Products.Select(p => new object?[]
         {
             p.Code, p.Barcode ?? "-", p.Name, p.CategoryName, p.Brand,
-            FormatHelper.Currency(p.PurchasePrice), FormatHelper.Currency(p.SalePrice),
+            FormatHelper.Currency(p.SalePrice),
             p.Stock, p.MinStock, p.StatusName
         });
 
         _pdf.GenerateTableReport(
             file, "Reporte de Inventario", $"Generado el {DateTime.Now:dd-MM-yyyy}",
-            new[] { "Código", "Barras", "Nombre", "Categoría", "Marca", "P. Compra", "P. Venta", "Stock", "Mín.", "Estado" },
+            new[] { "Código", "Barras", "Nombre", "Categoría", "Marca", "P. Venta", "Stock", "Mín.", "Estado" },
             rows);
 
         _dialogs.ShowInfo($"Inventario exportado a PDF:\n{file}", "Exportar");

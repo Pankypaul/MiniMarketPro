@@ -6,16 +6,35 @@ using MiniMarketPro.Models;
 
 namespace MiniMarketPro.Services;
 
+/// <summary>Información de un archivo de respaldo disponible.</summary>
+public sealed class BackupEntry
+{
+    public string FileName { get; set; } = string.Empty;
+    public string FullPath { get; set; } = string.Empty;
+    public string Folder { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
+    public long SizeBytes { get; set; }
+    public bool IsProtectedCopy { get; set; }
+}
+
 /// <summary>
 /// Servicio de respaldo y restauración de la base de datos SQLite.
 /// </summary>
 public interface IBackupService
 {
+    /// <summary>Carpeta segura predeterminada (dentro de los datos protegidos de la aplicación).</summary>
     string DefaultBackupFolder { get; }
+
+    /// <summary>Carpeta donde siempre se guarda una copia protegida de cada respaldo.</summary>
+    string ProtectedBackupFolder { get; }
+
+    /// <summary>Indica si una carpeta es riesgosa (Escritorio, raíz, temporales).</summary>
+    bool IsUnsafeFolder(string folder);
+
     Task<string> CreateBackupAsync(CancellationToken ct = default);
     Task<bool> RestoreBackupAsync(string backupPath, CancellationToken ct = default);
     Task RunAutoBackupIfNeededAsync(CancellationToken ct = default);
-    IReadOnlyList<string> ListBackups();
+    Task<IReadOnlyList<BackupEntry>> ListBackupsAsync(CancellationToken ct = default);
 }
 
 public class BackupService : IBackupService
@@ -31,13 +50,50 @@ public class BackupService : IBackupService
         _log = log;
     }
 
-    /// <summary>Carpeta predeterminada de respaldos: Documentos\MiniMarketPro\Backups.</summary>
-    public string DefaultBackupFolder => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-        "MiniMarketPro", "Backups");
+    /// <summary>
+    /// Carpeta segura: %LOCALAPPDATA%\MiniMarketPro\Respaldos (no está en el Escritorio).
+    /// </summary>
+    public string DefaultBackupFolder => ProtectedBackupFolder;
 
     /// <summary>
-    /// Crea una copia de seguridad de la base de datos (con nombre con fecha y hora).
+    /// Copia protegida que nunca se reemplaza por la carpeta elegida por el usuario.
+    /// </summary>
+    public string ProtectedBackupFolder => Path.Combine(DatabaseConfig.DataFolder, "Respaldos");
+
+    public bool IsUnsafeFolder(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder)) return false;
+
+        string normalized;
+        try
+        {
+            normalized = Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        }
+        catch
+        {
+            return false;
+        }
+
+        var desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+        var publicDesktop = Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory);
+        var temp = Path.GetTempPath().TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        var root = Path.GetPathRoot(normalized);
+
+        var risky = new[]
+        {
+            desktop, publicDesktop, temp,
+            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            root
+        }.Where(p => !string.IsNullOrWhiteSpace(p))
+         .Select(p => Path.GetFullPath(p!).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+
+        return risky.Any(p => normalized.Equals(p, StringComparison.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// Crea una copia de seguridad con fecha y hora. Siempre se guarda además
+    /// una copia protegida en la carpeta interna de la aplicación, aunque el usuario
+    /// elija otra carpeta (por ejemplo, el Escritorio) y luego la borre.
     /// </summary>
     public async Task<string> CreateBackupAsync(CancellationToken ct = default)
     {
@@ -61,6 +117,15 @@ public class BackupService : IBackupService
 
         // API de respaldo online de SQLite
         source.BackupDatabase(destination);
+
+        // Copia protegida automática (si el usuario eligió otra carpeta)
+        var protectedFolder = ProtectedBackupFolder;
+        var protectedPath = Path.Combine(protectedFolder, Path.GetFileName(target));
+        if (!string.Equals(Path.GetFullPath(folder), Path.GetFullPath(protectedFolder), StringComparison.OrdinalIgnoreCase))
+        {
+            Directory.CreateDirectory(protectedFolder);
+            File.Copy(target, protectedPath, overwrite: true);
+        }
 
         _log.Info("Respaldos", $"Respaldo creado: {target}");
         return target;
@@ -110,10 +175,9 @@ public class BackupService : IBackupService
             if (!settings.AutoBackupEnabled) return;
 
             var folder = string.IsNullOrWhiteSpace(settings.BackupPath) ? DefaultBackupFolder : settings.BackupPath;
-            Directory.CreateDirectory(folder);
-
-            var lastBackup = Directory.GetFiles(folder, "minimarketpro_*.db")
-                .Select(File.GetCreationTime)
+            var backups = await ListBackupsAsync(ct);
+            var lastBackup = backups
+                .Select(b => b.CreatedAt)
                 .DefaultIfEmpty(DateTime.MinValue)
                 .Max();
 
@@ -128,13 +192,47 @@ public class BackupService : IBackupService
         }
     }
 
-    public IReadOnlyList<string> ListBackups()
+    /// <summary>
+    /// Lista los respaldos de la carpeta elegida y de la copia protegida,
+    /// sin repetir archivos. Los de la copia protegida sirven de respaldo
+    /// aunque el usuario haya borrado el archivo de la carpeta visible.
+    /// </summary>
+    public async Task<IReadOnlyList<BackupEntry>> ListBackupsAsync(CancellationToken ct = default)
     {
-        var folder = DefaultBackupFolder;
-        if (!Directory.Exists(folder)) return Array.Empty<string>();
+        var settings = await _settings.GetAsync(ct);
+        var chosen = string.IsNullOrWhiteSpace(settings.BackupPath) ? DefaultBackupFolder : settings.BackupPath;
+        var protectedFolder = ProtectedBackupFolder;
 
-        return Directory.GetFiles(folder, "minimarketpro_*.db")
-            .OrderByDescending(File.GetCreationTime)
+        var entries = new Dictionary<string, BackupEntry>(StringComparer.OrdinalIgnoreCase);
+
+        void Collect(string folder, bool isProtected)
+        {
+            if (!Directory.Exists(folder)) return;
+            foreach (var file in Directory.GetFiles(folder, "minimarketpro_*.db"))
+            {
+                var name = Path.GetFileName(file);
+                var info = new FileInfo(file);
+                var entry = new BackupEntry
+                {
+                    FileName = name,
+                    FullPath = file,
+                    Folder = folder,
+                    CreatedAt = info.LastWriteTime,
+                    SizeBytes = info.Length,
+                    IsProtectedCopy = isProtected
+                };
+
+                // Preferir el archivo de la carpeta elegida; si no existe, usar el protegido.
+                if (!entries.TryGetValue(name, out var existing) || (!existing.IsProtectedCopy && isProtected == false))
+                    entries[name] = entry;
+            }
+        }
+
+        Collect(chosen, false);
+        Collect(protectedFolder, true);
+
+        return entries.Values
+            .OrderByDescending(b => b.CreatedAt)
             .ToList();
     }
 }

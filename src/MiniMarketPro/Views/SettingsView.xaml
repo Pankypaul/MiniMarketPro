@@ -25,7 +25,7 @@
                 <StackPanel Grid.Column="0" Margin="0,0,12,0">
                     <Border Style="{DynamicResource Card}" Effect="{StaticResource CardShadow}">
                         <StackPanel>
-                            <TextBlock Text="Datos del negocio" FontFamily="Segoe UI" FontSize="15"
+                            <TextBlock Text="Datos del negocio" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                        Margin="0,0,0,10" />
 
@@ -99,13 +99,22 @@
                     <!-- Apariencia -->
                     <Border Style="{DynamicResource Card}" Margin="0,14,0,0" Effect="{StaticResource CardShadow}">
                         <StackPanel>
-                            <TextBlock Text="Apariencia" FontFamily="Segoe UI" FontSize="15"
+                            <TextBlock Text="Apariencia" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                        Margin="0,0,0,10" />
                             <CheckBox Content="Tema oscuro" IsChecked="{Binding IsDarkTheme}"
                                       Style="{DynamicResource BaseCheckBox}" />
                             <TextBlock Text="El tema se aplica inmediatamente y se guarda con la configuración."
-                                       FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,8,0,0" TextWrapping="Wrap" />
+
+                            <TextBlock Text="TAMAÑO DE TEXTO / INTERFAZ" Style="{DynamicResource FieldLabel}" Margin="0,16,0,6" />
+                            <ComboBox ItemsSource="{Binding FontScaleOptions}"
+                                      SelectedItem="{Binding SelectedFontScale}"
+                                      DisplayMemberPath="Name"
+                                      Style="{DynamicResource BaseComboBox}" />
+                            <TextBlock Text="Ajusta el tamaño si se ve muy chico. Se aplica al instante."
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
                                        Margin="0,8,0,0" TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>
@@ -115,37 +124,67 @@
                 <StackPanel Grid.Column="1" Margin="12,0,0,0">
                     <Border Style="{DynamicResource Card}" Effect="{StaticResource CardShadow}">
                         <StackPanel>
-                            <TextBlock Text="Respaldos de la base de datos" FontFamily="Segoe UI" FontSize="15"
+                            <TextBlock Text="Respaldos de la base de datos" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                        FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
-                                       Margin="0,0,0,10" />
+                                       Margin="0,0,0,4" />
+                            <TextBlock Text="Guarda copias de tus productos y ventas. Haz una copia al menos una vez al día."
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" Margin="0,0,0,10" />
 
-                            <TextBlock Text="{Binding BackupStatus}" FontSize="12" TextWrapping="Wrap"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                            <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="8" Padding="10,8" Margin="0,0,0,14">
+                                <TextBlock Text="{Binding BackupStatus}" FontSize="{DynamicResource AppFontSizeSmall}"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Border>
 
-                            <TextBlock Text="CARPETA DE RESPALDOS" Style="{DynamicResource FieldLabel}" />
-                            <TextBlock Text="{Binding BackupFolder}" FontSize="11" TextWrapping="Wrap"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8" />
+                            <!-- Paso 1: ubicación -->
+                            <TextBlock Text="1 · ¿DÓNDE QUIERES DEJAR LOS RESPALDOS?" Style="{DynamicResource FieldLabel}" />
+                            <TextBlock Text="{Binding BackupFolder}" FontSize="{DynamicResource AppFontSizeSmall}"
+                                       TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,6" />
 
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <Button Grid.Column="0" Content="Crear respaldo" Command="{Binding BackupNowCommand}"
-                                        Style="{DynamicResource PrimaryButton}" Margin="0,0,4,0" Padding="0,9" />
-                                <Button Grid.Column="1" Content="Cambiar carpeta" Command="{Binding SelectBackupFolderCommand}"
-                                        Style="{DynamicResource SecondaryButton}" Margin="4,0,0,0" Padding="0,9" />
-                            </Grid>
+                            <Button Content="Elegir carpeta…" Command="{Binding ChooseBackupFolderCommand}"
+                                    Style="{DynamicResource SecondaryButton}" Padding="0,9" />
 
-                            <Separator Margin="0,14" Background="{DynamicResource BorderBrush}" />
+                            <TextBlock Text="{Binding BackupFolderWarning}" FontSize="{DynamicResource AppFontSizeSmall}"
+                                       Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Visibility="{Binding IsBackupFolderUnsafe, Converter={StaticResource BoolToVisibility}}" />
 
-                            <TextBlock Text="RESPALDOS DISPONIBLES" Style="{DynamicResource FieldLabel}" />
+                            <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="8" Padding="10,8" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="COPIA PROTEGIDA AUTOMÁTICA" Style="{DynamicResource FieldLabel}" />
+                                    <TextBlock Text="Cada respaldo también se guarda aquí, aunque borres el de la carpeta elegida:"
+                                               FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ProtectedBackupFolder}" FontSize="{DynamicResource AppFontSizeSmall}"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Paso 2: crear -->
+                            <TextBlock Text="2 · CREAR UNA COPIA AHORA" Style="{DynamicResource FieldLabel}" Margin="0,14,0,6" />
+                            <Button Content="Crear respaldo ahora" Command="{Binding CreateBackupCommand}"
+                                    Style="{DynamicResource PrimaryButton}" Padding="0,10" />
+                            <TextBlock Text="Se guarda en la carpeta elegida y en la copia protegida, con la fecha y hora en el nombre."
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" Margin="0,6,0,0" />
+
+                            <!-- Paso 3: restaurar -->
+                            <TextBlock Text="3 · RESTAURAR UNA COPIA" Style="{DynamicResource FieldLabel}" Margin="0,14,0,6" />
+                            <TextBlock Text="Selecciona el respaldo que quieres recuperar:"
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Margin="0,0,0,4" />
                             <ListBox ItemsSource="{Binding Backups}" SelectedItem="{Binding SelectedBackup}"
+                                     DisplayMemberPath="DisplayText"
                                      Background="Transparent" BorderThickness="0" MaxHeight="110"
                                      ScrollViewer.VerticalScrollBarVisibility="Auto" />
 
-                            <Button Content="Restaurar respaldo seleccionado" Command="{Binding RestoreCommand}"
+                            <TextBlock Text="{Binding SelectedBackupDetail}" FontSize="{DynamicResource AppFontSizeSmall}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+                            <Button Content="Restaurar el respaldo seleccionado" Command="{Binding RestoreSelectedBackupCommand}"
                                     Style="{DynamicResource DangerButton}" Margin="0,10,0,0" Padding="0,10" />
+                            <TextBlock Text="Antes de restaurar se crea automáticamente un respaldo de tus datos actuales."
+                                       FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap" Margin="0,6,0,0" />
                         </StackPanel>
                     </Border>
 
@@ -156,11 +195,11 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Text="Registro de eventos (log)" FontFamily="Segoe UI" FontSize="14"
+                                <TextBlock Text="Registro de eventos (log)" FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}"
                                            FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"
                                            VerticalAlignment="Center" />
                                 <Button Grid.Column="1" Content="Actualizar" Command="{Binding RefreshLogsCommand}"
-                                        Style="{DynamicResource SecondaryButton}" Padding="10,4" FontSize="11" />
+                                        Style="{DynamicResource SecondaryButton}" Padding="10,4" FontSize="{DynamicResource AppFontSizeSmall}" />
                             </Grid>
 
                             <DataGrid ItemsSource="{Binding Logs}"

@@ -18,17 +18,20 @@ public enum PaymentMethod
     /// <summary>Efectivo.</summary>
     Cash = 0,
 
-    /// <summary>Tarjeta de débito (RedCompra).</summary>
+    /// <summary>Tarjeta de débito (valor histórico; hoy se usa Card).</summary>
     DebitCard = 1,
 
-    /// <summary>Tarjeta de crédito.</summary>
+    /// <summary>Tarjeta de crédito (valor histórico; hoy se usa Card).</summary>
     CreditCard = 2,
 
     /// <summary>Transferencia bancaria.</summary>
     Transfer = 3,
 
-    /// <summary>Pago con código QR.</summary>
-    Qr = 4
+    /// <summary>Pago con código QR (valor histórico; ya no se ofrece).</summary>
+    Qr = 4,
+
+    /// <summary>Tarjeta (débito o crédito) en el punto de venta.</summary>
+    Card = 5
 }
 
 /// <summary>Estado de una venta registrada.</summary>

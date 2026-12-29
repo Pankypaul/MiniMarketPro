@@ -61,27 +61,19 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{DynamicResource Card}" Margin="0,0,12,0" Effect="{StaticResource CardShadow}">
+            <Border Grid.Column="0" Style="{DynamicResource Card}" Margin="0,0,6,0" Effect="{StaticResource CardShadow}">
                 <StackPanel>
                     <TextBlock Text="TOTAL VENDIDO" Style="{DynamicResource FieldLabel}" />
                     <TextBlock Text="{Binding TotalAmount, Converter={StaticResource Currency}}"
-                               FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                               FontSize="{DynamicResource AppFontSizeTitle}" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
                 </StackPanel>
             </Border>
-            <Border Style="{DynamicResource Card}" Margin="6,0,6,0" Effect="{StaticResource CardShadow}">
-                <StackPanel>
-                    <TextBlock Text="GANANCIA" Style="{DynamicResource FieldLabel}" />
-                    <TextBlock Text="{Binding TotalProfit, Converter={StaticResource Currency}}"
-                               FontSize="22" FontWeight="Bold" Foreground="#16A34A" />
-                </StackPanel>
-            </Border>
-            <Border Grid.Column="2" Style="{DynamicResource Card}" Margin="12,0,0,0" Effect="{StaticResource CardShadow}">
+            <Border Grid.Column="1" Style="{DynamicResource Card}" Margin="6,0,0,0" Effect="{StaticResource CardShadow}">
                 <StackPanel>
                     <TextBlock Text="REGISTROS" Style="{DynamicResource FieldLabel}" />
-                    <TextBlock Text="{Binding ResultCount}" FontSize="22" FontWeight="Bold"
+                    <TextBlock Text="{Binding ResultCount}" FontSize="{DynamicResource AppFontSizeTitle}" FontWeight="Bold"
                                Foreground="{DynamicResource AccentBrush}" />
                 </StackPanel>
             </Border>
@@ -91,7 +83,7 @@
         <Border Style="{DynamicResource Card}" Padding="0" Effect="{StaticResource CardShadow}">
             <DockPanel>
                 <TextBlock DockPanel.Dock="Top" Margin="16,14,16,8"
-                           Text="{Binding ResultSummary}" FontSize="12" FontStyle="Italic"
+                           Text="{Binding ResultSummary}" FontSize="{DynamicResource AppFontSizeSmall}" FontStyle="Italic"
                            Foreground="{DynamicResource TextSecondaryBrush}" />
 
                 <DataGrid ItemsSource="{Binding ReportTable}"

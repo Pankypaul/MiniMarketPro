@@ -25,11 +25,11 @@
             <Border Grid.Row="0" Background="{DynamicResource AccentBrush}" CornerRadius="12,12,0,0" Padding="16,12">
                 <DockPanel>
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
-                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                     <Button HorizontalAlignment="Right" Click="OnCancelClick" Width="30" Height="30"
                             Background="Transparent" BorderThickness="0" Foreground="White">
-                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
                     </Button>
                 </DockPanel>
             </Border>
@@ -46,7 +46,7 @@
                     <CheckBox x:Name="ActiveCheck" Content="Categoría activa" IsChecked="True"
                               Style="{DynamicResource BaseCheckBox}" Margin="0,14,0,0" />
 
-                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12"
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="{DynamicResource AppFontSizeSmall}"
                                TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed" />
                 </StackPanel>
             </ScrollViewer>

@@ -102,10 +102,7 @@ public partial class MainViewModel : ObservableObject
         if (isAdmin)
         {
             MenuItems.Add(new NavItem { Title = "Inventario", Glyph = "\uE8B7", ViewModelType = typeof(ProductsViewModel) });
-            MenuItems.Add(new NavItem { Title = "Clientes", Glyph = "\uE77B", ViewModelType = typeof(CustomersViewModel) });
-            MenuItems.Add(new NavItem { Title = "Proveedores", Glyph = "\uE8A5", ViewModelType = typeof(SuppliersViewModel) });
-            MenuItems.Add(new NavItem { Title = "Compras", Glyph = "\uE8B3", ViewModelType = typeof(PurchasesViewModel) });
-            MenuItems.Add(new NavItem { Title = "Historial", Glyph = "\uE81C", ViewModelType = typeof(HistoryViewModel) });
+            MenuItems.Add(new NavItem { Title = "Historial Ventas", Glyph = "\uE81C", ViewModelType = typeof(HistoryViewModel) });
             MenuItems.Add(new NavItem { Title = "Reportes", Glyph = "\uE9D2", ViewModelType = typeof(ReportsViewModel) });
             MenuItems.Add(new NavItem { Title = "Usuarios", Glyph = "\uE77B", ViewModelType = typeof(UsersViewModel) });
             MenuItems.Add(new NavItem { Title = "Configuración", Glyph = "\uE713", ViewModelType = typeof(SettingsViewModel) });

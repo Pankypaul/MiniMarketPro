@@ -86,10 +86,109 @@ public partial class SalesView : UserControl
 
     /// <summary>
     /// Al terminar de editar una celda del carrito (ej. la cantidad) se recalculan los totales.
+    /// Valida que la cantidad sea un entero dentro del stock disponible.
     /// </summary>
     private void OnCartCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
     {
-        if (DataContext is SalesViewModel vm)
-            vm.RecalculateTotals();
+        if (DataContext is not SalesViewModel vm) return;
+
+        if (e.Column.Header?.ToString() == "Cantidad"
+            && e.Row.Item is MiniMarketPro.Services.CartItem item
+            && e.EditingElement is TextBox tb)
+        {
+            var text = tb.Text.Trim();
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (int.TryParse(text, out var qty))
+                {
+                    if (qty < 1) qty = 1;
+                    if (qty > item.AvailableStock)
+                    {
+                        MessageBox.Show(
+                            $"Solo hay {item.AvailableStock} unidades disponibles de '{item.Description}'.",
+                            "Stock insuficiente",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Warning);
+                        qty = item.AvailableStock;
+                    }
+                    item.Quantity = qty;
+                }
+                else
+                {
+                    if (item.Quantity < 1) item.Quantity = 1;
+                }
+
+                vm.RecalculateTotals();
+            }));
+            return;
+        }
+
+        Dispatcher.BeginInvoke(new Action(() => vm.RecalculateTotals()));
+    }
+
+    /// <summary>Confirma la cantidad escrita al salir del cuadro.</summary>
+    private void OnQuantityLostFocus(object sender, RoutedEventArgs e)
+    {
+        CommitQuantityTextBox(sender);
+    }
+
+    /// <summary>Confirma la cantidad escrita al presionar Enter.</summary>
+    private void OnQuantityKeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            CommitQuantityTextBox(sender);
+            e.Handled = true;
+            Keyboard.ClearFocus();
+        }
+    }
+
+    /// <summary>Selecciona todo el texto al enfocar para poder escribir la cantidad de inmediato.</summary>
+    private void OnQuantityGotKeyboardFocus(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (sender is TextBox tb)
+            tb.SelectAll();
+    }
+
+    /// <summary>Selecciona todo el texto al hacer doble clic.</summary>
+    private void OnQuantityMouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (sender is TextBox tb)
+            tb.SelectAll();
+    }
+
+    /// <summary>
+    /// Lee la cantidad escrita en el TextBox del carrito, la valida contra stock y actualiza el total.
+    /// </summary>
+    private void CommitQuantityTextBox(object sender)
+    {
+        if (DataContext is not SalesViewModel vm) return;
+        if (sender is not TextBox tb) return;
+        if (tb.DataContext is not MiniMarketPro.Services.CartItem item) return;
+
+        var text = tb.Text.Trim();
+        if (int.TryParse(text, out var qty))
+        {
+            if (qty < 1) qty = 1;
+            if (qty > item.AvailableStock)
+            {
+                MessageBox.Show(
+                    $"Solo hay {item.AvailableStock} unidades disponibles de '{item.Description}'.",
+                    "Stock insuficiente",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                qty = item.AvailableStock;
+            }
+
+            item.Quantity = qty;
+        }
+        else
+        {
+            if (item.Quantity < 1) item.Quantity = 1;
+        }
+
+        // Refrescar desde el binding sin romperlo (no usar tb.Text = ..., eso mata el binding)
+        tb.GetBindingExpression(TextBox.TextProperty)?.UpdateTarget();
+        vm.RecalculateTotals();
     }
 }

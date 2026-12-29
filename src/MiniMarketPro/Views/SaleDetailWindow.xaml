@@ -19,11 +19,11 @@
                     Padding="16,12">
                 <DockPanel>
                     <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}"
-                               FontFamily="Segoe UI" FontSize="15" FontWeight="SemiBold" Foreground="White"
+                               FontFamily="Segoe UI" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                     <Button HorizontalAlignment="Right" Click="OnCloseClick" Width="30" Height="30"
                             Background="Transparent" BorderThickness="0" Foreground="White">
-                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="11" />
+                        <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeSmall}" />
                     </Button>
                 </DockPanel>
             </Border>
@@ -37,12 +37,12 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel>
                         <TextBlock Text="VENTA" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="NumberText" FontSize="14" FontWeight="SemiBold"
+                        <TextBlock x:Name="NumberText" FontSize="{DynamicResource AppFontSizeMedium}" FontWeight="SemiBold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="FECHA" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="DateText" FontSize="13"
+                        <TextBlock x:Name="DateText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                 </Grid>
@@ -53,12 +53,12 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel>
                         <TextBlock Text="CAJERO" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="UserText" FontSize="13"
+                        <TextBlock x:Name="UserText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="CLIENTE" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="CustomerText" FontSize="13"
+                        <TextBlock x:Name="CustomerText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                 </Grid>
@@ -69,12 +69,12 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel>
                         <TextBlock Text="MÉTODO DE PAGO" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="PaymentText" FontSize="13"
+                        <TextBlock x:Name="PaymentText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                     <StackPanel Grid.Column="1">
                         <TextBlock Text="ESTADO" Style="{DynamicResource FieldLabel}" />
-                        <TextBlock x:Name="StatusText" FontSize="13"
+                        <TextBlock x:Name="StatusText" FontSize="{DynamicResource AppBaseFontSize}"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
                     </StackPanel>
                 </Grid>
@@ -106,7 +106,7 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <StackPanel>
-                        <TextBlock Text="TOTAL DE LA VENTA" FontSize="11"
+                        <TextBlock Text="TOTAL DE LA VENTA" FontSize="{DynamicResource AppFontSizeSmall}"
                                    Foreground="{DynamicResource TextSecondaryBrush}" />
                         <TextBlock x:Name="TotalText" FontFamily="Segoe UI" FontSize="24" FontWeight="Bold"
                                    Foreground="{DynamicResource TextPrimaryBrush}" />
