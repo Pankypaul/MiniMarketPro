@@ -124,7 +124,6 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />   <!-- Escáner + búsqueda (lado a lado) -->
                     <RowDefinition Height="*" />      <!-- Resultados (ocupa el espacio libre) -->
-                    <RowDefinition Height="Auto" />   <!-- Estado de caja -->
                     <RowDefinition Height="Auto" />   <!-- Totales y pago (SIEMPRE visibles) -->
                 </Grid.RowDefinitions>
 
@@ -232,16 +231,9 @@
                     </ListBox>
                 </Grid>
 
-                <!-- Estado de caja -->
-                <Border Grid.Row="2" CornerRadius="6" Padding="8,6" Margin="0,0,0,8"
-                        Background="{DynamicResource SurfaceAltBrush}">
-                    <TextBlock Text="{Binding CashStatusMessage}" FontSize="{DynamicResource AppFontSizeSmall}" TextWrapping="Wrap"
-                               Foreground="{Binding IsCashOpen, Converter={StaticResource StockLevelBrush}}" />
-                </Border>
-
                 <!-- Totales y pago (fila fija al pie: nunca se tapa) -->
-                <Border Grid.Row="3" Background="{DynamicResource SurfaceAltBrush}"
-                        CornerRadius="8" Padding="12,10">
+                <Border Grid.Row="2" Background="{DynamicResource SurfaceAltBrush}"
+                        CornerRadius="8" Padding="12,10" Margin="0,8,0,0">
                     <StackPanel>
                         <Grid Margin="0,1">
                             <Grid.ColumnDefinitions>
