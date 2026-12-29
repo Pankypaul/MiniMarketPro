@@ -108,8 +108,11 @@ public partial class MainViewModel : ObservableObject
             MenuItems.Add(new NavItem { Title = "Configuración", Glyph = "\uE713", ViewModelType = typeof(SettingsViewModel) });
         }
 
-        // Artículo para ver productos con stock bajo (visible para cajero y admin)
-        MenuItems.Add(new NavItem { Title = "Stock Bajo", Glyph = "\uE8B6", ViewModelType = typeof(LowStockViewModel) });
+                // Solo cajero (no admin)
+        if (!isAdmin)
+        {
+            MenuItems.Add(new NavItem { Title = "Stock Bajo", Glyph = "\uE8B6", ViewModelType = typeof(LowStockViewModel) });
+        }
     }
 
     partial void OnSelectedNavItemChanged(NavItem? value)
