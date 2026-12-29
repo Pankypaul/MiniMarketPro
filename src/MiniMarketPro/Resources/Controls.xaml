@@ -365,7 +365,7 @@
         <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource BaseFont}" />
-        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontSize" Value="{DynamicResource AppBaseFontSize}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="12,10" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -384,8 +384,8 @@
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="FontFamily" Value="{DynamicResource BaseFont}" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="RowHeight" Value="38" />
+        <Setter Property="FontSize" Value="{DynamicResource AppBaseFontSize}" />
+        <Setter Property="RowHeight" Value="{DynamicResource DataGridRowHeight}" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridHeaderStyle}" />
         <Setter Property="CanUserAddRows" Value="False" />
         <Setter Property="CanUserDeleteRows" Value="False" />

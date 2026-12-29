@@ -77,7 +77,13 @@ public class UiPreferencesService : IUiPreferencesService
         app.Resources["AppFontSizeMedium"] = Math.Round(14.0 * scale, 1);
         app.Resources["AppFontSizeLarge"] = Math.Round(16.0 * scale, 1);
         app.Resources["AppFontSizeTitle"] = Math.Round(22.0 * scale, 1);
-        app.Resources["SalesRightPanelWidth"] = new GridLength(Math.Round(440.0 * Math.Max(1.0, scale), 0));
+        app.Resources["DataGridRowHeight"] = Math.Round(38.0 * scale, 0);
+        app.Resources["SalesQtyBoxWidth"] = Math.Round(52.0 * scale, 0);
+        app.Resources["SalesQtyBoxHeight"] = Math.Round(28.0 * scale, 0);
+        app.Resources["SalesQtyColMinWidth"] = Math.Round(100.0 * scale, 0);
+        app.Resources["SalesPriceColMinWidth"] = Math.Round(80.0 * scale, 0);
+        app.Resources["SalesTotalColMinWidth"] = Math.Round(80.0 * scale, 0);
+        app.Resources["SalesRemoveColMinWidth"] = Math.Round(45.0 * scale, 0);
 
         foreach (Window window in app.Windows)
         {

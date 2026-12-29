@@ -21,8 +21,14 @@
             <sys:Double x:Key="AppFontSizeLarge">16</sys:Double>
             <sys:Double x:Key="AppFontSizeTitle">22</sys:Double>
 
-            <!-- Ancho del panel de cobro de Vender (crece con la escala de texto) -->
-            <grid:GridLength x:Key="SalesRightPanelWidth">440</grid:GridLength>
+            <!-- Tamaños del carrito de Vender que crecen con la escala de texto -->
+            <sys:Double x:Key="DataGridRowHeight">38</sys:Double>
+            <sys:Double x:Key="SalesQtyBoxWidth">52</sys:Double>
+            <sys:Double x:Key="SalesQtyBoxHeight">28</sys:Double>
+            <sys:Double x:Key="SalesQtyColMinWidth">100</sys:Double>
+            <sys:Double x:Key="SalesPriceColMinWidth">80</sys:Double>
+            <sys:Double x:Key="SalesTotalColMinWidth">80</sys:Double>
+            <sys:Double x:Key="SalesRemoveColMinWidth">45</sys:Double>
 
             <!-- Convertidores globales -->
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />
