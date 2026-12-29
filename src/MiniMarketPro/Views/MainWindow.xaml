@@ -97,22 +97,6 @@
                 <!-- Botones derecha -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
 
-                    <!-- Alertas -->
-                    <Button Command="{Binding ShowAlertsCommand}" Background="Transparent" BorderThickness="0"
-                            Cursor="Hand" Padding="8" Margin="4,0" ToolTip="Alertas de inventario">
-                        <Grid>
-                            <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="{DynamicResource AppFontSizeLarge}"
-                                       Foreground="{DynamicResource TextSecondaryBrush}" />
-                            <Border Background="{DynamicResource DangerBrush}" CornerRadius="8"
-                                    MinWidth="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Top"
-                                    Margin="0,-4,-6,0"
-                                    Visibility="{Binding AlertCount, Converter={StaticResource BoolToVisibility}}">
-                                <TextBlock Text="{Binding AlertCount}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                        </Grid>
-                    </Button>
-
                     <!-- Cambio de tema -->
                     <Button Command="{Binding ToggleThemeCommand}" Background="Transparent" BorderThickness="0"
                             Cursor="Hand" Padding="8" Margin="4,0" ToolTip="Cambiar tema">

@@ -23,7 +23,6 @@
 
             <!-- Ancho del panel de cobro de Vender (crece con la escala de texto) -->
             <grid:GridLength x:Key="SalesRightPanelWidth">440</grid:GridLength>
-            <sys:Double x:Key="SalesResultsMaxHeight">180</sys:Double>
 
             <!-- Convertidores globales -->
             <converters:BoolToVisibilityConverter x:Key="BoolToVisibility" />

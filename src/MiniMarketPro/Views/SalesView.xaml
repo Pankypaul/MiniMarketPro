@@ -120,13 +120,12 @@
 <!-- ==================== Panel derecho: búsqueda + cobro ==================== -->
         <Border Grid.Row="1" Grid.Column="1" Style="{DynamicResource Card}"
                 Margin="8,0,0,0" Effect="{StaticResource CardShadow}">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />                 <!-- Escáner + búsqueda (lado a lado) -->
-                    <RowDefinition Height="*" MinHeight="90" />     <!-- Resultados (ocupa el espacio libre) -->
-                    <RowDefinition Height="Auto" />                 <!-- Estado de caja -->
-                    <RowDefinition Height="Auto" />                 <!-- Totales y pago -->
+                    <RowDefinition Height="Auto" />   <!-- Escáner + búsqueda (lado a lado) -->
+                    <RowDefinition Height="*" />      <!-- Resultados (ocupa el espacio libre) -->
+                    <RowDefinition Height="Auto" />   <!-- Estado de caja -->
+                    <RowDefinition Height="Auto" />   <!-- Totales y pago (SIEMPRE visibles) -->
                 </Grid.RowDefinitions>
 
                 <!-- Escáner + búsqueda en una sola fila -->
@@ -183,7 +182,7 @@
                 </Grid>
 
                 <!-- Resultados (filtran mientras escribes) -->
-                <Grid Grid.Row="1" Margin="0,0,0,8" ClipToBounds="True">
+                <Grid Grid.Row="1" Margin="0,0,0,8">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
@@ -193,7 +192,6 @@
                     <ListBox Grid.Row="1" ItemsSource="{Binding SearchResults}"
                              SelectedItem="{Binding SelectedSearchResult}"
                              Background="Transparent" BorderThickness="0"
-                             MaxHeight="{DynamicResource SalesResultsMaxHeight}"
                              MouseDoubleClick="OnProductsMouseDoubleClick"
                              ScrollViewer.VerticalScrollBarVisibility="Auto">
                         <ListBox.ItemContainerStyle>
@@ -310,7 +308,6 @@
                     </StackPanel>
                 </Border>
             </Grid>
-            </ScrollViewer>
         </Border>
     </Grid>
 </UserControl>
