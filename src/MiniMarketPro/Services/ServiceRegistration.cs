@@ -71,6 +71,7 @@ public static class ServiceRegistration
         services.AddTransient<SuppliersViewModel>();
         services.AddTransient<PurchasesViewModel>();
         services.AddTransient<UsersViewModel>();
+        services.AddTransient<LowStockViewModel>();
         services.AddTransient<SettingsViewModel>();
 
         return services;
