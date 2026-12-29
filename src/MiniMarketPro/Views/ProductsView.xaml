@@ -5,6 +5,21 @@
 
     <UserControl.Resources>
         <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.12" Color="#000000" />
+
+        <!-- Encabezados fijos y compactos: todos los nombres caben y nunca se tapan -->
+        <DataTemplate x:Key="InventoryHeaderTemplate">
+            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip="{Binding}" VerticalAlignment="Center" />
+        </DataTemplate>
+        <Style x:Key="InventoryHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource DataGridHeaderStyle}">
+            <Setter Property="Padding" Value="6,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="ContentTemplate" Value="{StaticResource InventoryHeaderTemplate}" />
+        </Style>
+        <Style x:Key="InventoryCellStyle" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
     </UserControl.Resources>
 
     <!-- Rejilla de 3 filas: nada se tapa entre sí (igual que la pantalla de Vender) -->
@@ -163,33 +178,47 @@
             <DataGrid ItemsSource="{Binding Products}"
                       SelectedItem="{Binding SelectedProduct}"
                       Style="{DynamicResource BaseDataGrid}"
+                      ColumnHeaderStyle="{StaticResource InventoryHeaderStyle}"
                       IsReadOnly="True"
-                      CanUserResizeColumns="True"
+                      CanUserResizeColumns="False"
+                      CanUserReorderColumns="False"
+                      CanUserSortColumns="True"
                       MouseDoubleClick="OnProductsDoubleClick">
+                <!-- Anchos proporcionales (*): se adaptan a cualquier tamaño de pantalla
+                     sin mover, redimensionar ni tapar encabezados -->
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Código" Binding="{Binding Code}" Width="90" />
-                    <DataGridTextColumn Header="Barras" Binding="{Binding Barcode}" Width="100" />
-                    <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="*" />
-                    <DataGridTextColumn Header="Categoría" Binding="{Binding CategoryName}" Width="110" />
-                    <DataGridTextColumn Header="Marca" Binding="{Binding Brand}" Width="100" />
-                    <DataGridTextColumn Header="P. Venta" Binding="{Binding SalePrice, Converter={StaticResource Currency}}" Width="100" />
+                    <DataGridTextColumn Header="Código" Binding="{Binding Code}" Width="0.75*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Barras" Binding="{Binding Barcode}" Width="0.95*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Name}" Width="2.6*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Categoría" Binding="{Binding CategoryName}" Width="1.05*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Marca" Binding="{Binding Brand}" Width="0.95*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="P. Venta" Binding="{Binding SalePrice, Converter={StaticResource Currency}}" Width="0.95*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
                     <!-- Stock con insignia de color: verde = ok, naranja = bajo, rojo = sin stock -->
-                        <DataGridTemplateColumn Header="Stock" Width="85">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Border CornerRadius="9" Padding="8,1" MinWidth="36"
-                                            Background="{Binding StockStatus, Converter={StaticResource StockLevelBrush}}"
-                                            HorizontalAlignment="Center"
-                                            ToolTip="{Binding StockStatus, Converter={StaticResource StockLevelLabel}}">
-                                        <TextBlock Text="{Binding Stock}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White"
-                                                   HorizontalAlignment="Center" />
-                                    </Border>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    <DataGridTextColumn Header="Mínimo" Binding="{Binding MinStock}" Width="70" />
-                    <DataGridTextColumn Header="Estado stock" Binding="{Binding StockStatus, Converter={StaticResource StockLevelLabel}}" Width="100" />
-                    <DataGridTextColumn Header="Activo" Binding="{Binding StatusName}" Width="80" />
+                    <DataGridTemplateColumn Header="Stock" Width="0.75*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="9" Padding="8,1" MinWidth="36"
+                                        Background="{Binding StockStatus, Converter={StaticResource StockLevelBrush}}"
+                                        HorizontalAlignment="Center"
+                                        ToolTip="{Binding StockStatus, Converter={StaticResource StockLevelLabel}}">
+                                    <TextBlock Text="{Binding Stock}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="White"
+                                               HorizontalAlignment="Center" />
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Mínimo" Binding="{Binding MinStock}" Width="0.7*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Estado stock" Binding="{Binding StockStatus, Converter={StaticResource StockLevelLabel}}" Width="1.1*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
+                    <DataGridTextColumn Header="Activo" Binding="{Binding StatusName}" Width="0.8*"
+                                        ElementStyle="{StaticResource InventoryCellStyle}" />
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
