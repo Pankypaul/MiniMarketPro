@@ -52,7 +52,7 @@ public class ProductRepository : Repository<Product>, IProductRepository
 
     public async Task<IReadOnlyList<Product>> GetLowStockAsync(CancellationToken ct = default)
         => await Set.Include(p => p.Category)
-            .Where(p => p.Stock == 0)
+            .Where(p => p.Stock == 0 || p.Stock < p.MinStock)
             .OrderBy(p => p.Stock)
             .ToListAsync(ct);
 
