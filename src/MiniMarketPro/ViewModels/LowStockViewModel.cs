@@ -9,7 +9,7 @@ using MiniMarketPro.ViewModels.Base;
 namespace MiniMarketPro.ViewModels;
 
 /// <summary>
-/// ViewModel para la vista de productos con stock bajo.
+/// ViewModel para la vista de productos con stock bajo para el rol de cajero.
 /// </summary>
 public partial class LowStockViewModel : ObservableObject, INavigableViewModel
 {
@@ -29,6 +29,8 @@ public partial class LowStockViewModel : ObservableObject, INavigableViewModel
         _navigation = navigation;
         _dialogs = dialogs;
     }
+
+    public ICommand RefreshCommand { get; } = new RelayCommand(async () => await LoadLowStockAsync());
 
     public void OnNavigatedTo()
     {

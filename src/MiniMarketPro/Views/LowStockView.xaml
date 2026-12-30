@@ -6,20 +6,16 @@
              xmlns:local="clr-namespace:MiniMarketPro.Views"
              mc:Ignorable="d"
              d:DesignHeight="450" d:DesignWidth="800"
-             >
+             Loaded="UserControl_Loaded">
 
     <UserControl.Resources>
         <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.12" Color="#000000" />
-        <Style x:Key="LowStockCellStyle" TargetType="TextBlock">
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
-            <TextBlock Text="Productos con bajo stock" Style="{DynamicResource SectionTitle}" Margin="0,0,12,4" />
-            <TextBlock Text="Los siguientes productos tienen el stock por debajo del mínimo configurado."
+            <TextBlock Text="Productos con stock bajo" Style="{DynamicResource SectionTitle}" Margin="0,0,12,4" />
+            <TextBlock Text="Los siguientes productos tienen stock menor o igual a 5 o son 0."
                        Style="{DynamicResource SectionSubtitle}" Margin="0,0,0,12" />
 
             <Border Style="{DynamicResource Card}" Padding="12">
@@ -53,4 +49,5 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center"
                        Visibility="{Binding LowStockProducts.Count, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
         </StackPanel>
-    </ScrollViewer></UserControl>
+    </ScrollViewer>
+</UserControl>
