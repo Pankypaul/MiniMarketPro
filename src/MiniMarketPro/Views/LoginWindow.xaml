@@ -80,6 +80,7 @@
                             <Button Content="INGRESAR"
                                     Command="{Binding LoginCommand}"
                                     IsDefault="True"
+                                    Click="OnLoginClick"
                                     Style="{DynamicResource PrimaryButton}"
                                     Padding="0,12" FontSize="{DynamicResource AppFontSizeMedium}" Margin="0,18,0,0" />
 

@@ -22,10 +22,10 @@ public partial class ProductsView : UserControl
     private void OnFiltersClick(object sender, RoutedEventArgs e)
         => FiltersPopup.IsOpen = !FiltersPopup.IsOpen;
 
-    /// <summary>Doble clic sobre un producto: abre el editor.</summary>
+    /// <summary>Doble clic sobre un producto: abre el editor (solo Admin).</summary>
     private void OnProductsDoubleClick(object sender, MouseButtonEventArgs e)
     {
-        if (DataContext is ProductsViewModel vm && vm.EditProductCommand.CanExecute(null))
+        if (DataContext is ProductsViewModel vm && !vm.IsCajero && vm.EditProductCommand.CanExecute(null))
             vm.EditProductCommand.Execute(null);
     }
 }

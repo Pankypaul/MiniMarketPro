@@ -47,38 +47,43 @@
             <WrapPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right"
                        VerticalAlignment="Center">
                 <Button Content="Nuevo producto" Command="{Binding NewProductCommand}"
-                        Style="{DynamicResource PrimaryButton}" Margin="4,4,4,4" />
+                        Style="{DynamicResource PrimaryButton}" Margin="4,4,4,4"
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="Editar" Command="{Binding EditProductCommand}"
                         Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanManageInventory}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="Duplicar" Command="{Binding DuplicateCommand}"
                         Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanManageInventory}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="Eliminar" Command="{Binding DeleteCommand}"
                         Style="{DynamicResource DangerButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanDeleteProducts}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
 
-                <Border Width="1" Margin="4,0,10,0" Background="{DynamicResource BorderBrush}" />
+                <Border Width="1" Margin="4,0,10,0" Background="{DynamicResource BorderBrush}"
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
 
                 <Button Content="＋ Categoría" Command="{Binding NewCategoryCommand}"
                         ToolTip="Agregar una categoría nueva"
                         Style="{DynamicResource PrimaryButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanManageInventory}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="Editar categoría" Command="{Binding EditCategoryCommand}"
                         ToolTip="Editar la categoría seleccionada"
                         Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanManageInventory}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="Eliminar categoría" Command="{Binding DeleteCategoryCommand}"
                         ToolTip="Eliminar la categoría seleccionada (los productos quedan sin categoría)"
                         Style="{DynamicResource DangerButton}" Margin="4,4,4,4"
-                        IsEnabled="{Binding CanDeleteProducts}" />
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
 
-                <Border Width="1" Margin="4,0,10,0" Background="{DynamicResource BorderBrush}" />
+                <Border Width="1" Margin="4,0,10,0" Background="{DynamicResource BorderBrush}"
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
 
                 <Button Content="Excel" Command="{Binding ExportExcelCommand}"
-                        Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4" />
+                        Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4"
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
                 <Button Content="PDF" Command="{Binding ExportPdfCommand}"
-                        Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4" />
+                        Style="{DynamicResource SecondaryButton}" Margin="4,4,4,4"
+                        Visibility="{Binding IsCajero, Converter={StaticResource InverseBoolToVisibility}}" />
             </WrapPanel>
         </Grid>
 
@@ -165,8 +170,6 @@
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" VerticalAlignment="Bottom" Margin="16,0,0,0">
-                    <Button Content="Buscar" Command="{Binding SearchCommand}"
-                            Style="{DynamicResource PrimaryButton}" Margin="0,0,0,6" Padding="14,8" />
                     <Button Content="Limpiar filtros" Command="{Binding ClearFiltersCommand}"
                             Style="{DynamicResource SecondaryButton}" Padding="14,8" />
                 </StackPanel>

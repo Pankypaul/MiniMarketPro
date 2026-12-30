@@ -72,14 +72,37 @@ public partial class LoginWindow : Window
     }
 
     /// <summary>
+    /// Manejador clic en botón Ingresar - alternativa al teclado Enter.
+    /// </summary>
+    private void OnLoginClick(object sender, RoutedEventArgs e)
+    {
+        // Sincronizar username y password ANTAS de ejecutar login
+        // Esto asegura que los valores se capturen mientras el control tiene foco
+        if (UsernameTextBox != null)
+            _viewModel.Username = UsernameTextBox.Text;
+
+        if (PasswordBox != null)
+            _viewModel.Password = PasswordBox.Password;
+
+        // Pequeño delay para asegurar que los valores se hayan procesado
+        // antes de ejecutar el comando
+        if (_viewModel.LoginCommand.CanExecute(null))
+            _viewModel.LoginCommand.Execute(null);
+    }
+
+    /// <summary>
     /// Permite iniciar sesión presionando Enter en usuario o contraseña.
     /// </summary>
     private void OnCredentialsKeyDown(object sender, KeyEventArgs e)
     {
         if (e.Key != Key.Enter) return;
 
-        // Sincroniza la contraseña ingresada al ViewModel y ejecuta el login
-        _viewModel.Password = PasswordBox.Password;
+        // Sincronizar username y password antes de ejecutar login
+        if (UsernameTextBox != null)
+            _viewModel.Username = UsernameTextBox.Text;
+
+        if (PasswordBox != null)
+            _viewModel.Password = PasswordBox.Password;
 
         if (_viewModel.LoginCommand.CanExecute(null))
             _viewModel.LoginCommand.Execute(null);

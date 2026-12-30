@@ -99,19 +99,15 @@ public partial class MainViewModel : ObservableObject
         MenuItems.Add(new NavItem { Title = "Vender", Glyph = "\uE7BF", ViewModelType = typeof(SalesViewModel) });
         MenuItems.Add(new NavItem { Title = "Caja", Glyph = "\uE825", ViewModelType = typeof(CashViewModel) });
 
+        // Inventario disponible para Admin y Cajero (el cajero lo usa en modo solo lectura).
+        MenuItems.Add(new NavItem { Title = "Inventario", Glyph = "\uE8B7", ViewModelType = typeof(ProductsViewModel) });
+
         if (isAdmin)
         {
-            MenuItems.Add(new NavItem { Title = "Inventario", Glyph = "\uE8B7", ViewModelType = typeof(ProductsViewModel) });
             MenuItems.Add(new NavItem { Title = "Historial Ventas", Glyph = "\uE81C", ViewModelType = typeof(HistoryViewModel) });
             MenuItems.Add(new NavItem { Title = "Reportes", Glyph = "\uE9D2", ViewModelType = typeof(ReportsViewModel) });
             MenuItems.Add(new NavItem { Title = "Usuarios", Glyph = "\uE77B", ViewModelType = typeof(UsersViewModel) });
             MenuItems.Add(new NavItem { Title = "Configuración", Glyph = "\uE713", ViewModelType = typeof(SettingsViewModel) });
-        }
-
-                // Solo cajero (no admin)
-        if (!isAdmin)
-        {
-            MenuItems.Add(new NavItem { Title = "Stock Bajo", Glyph = "\uE8B6", ViewModelType = typeof(LowStockViewModel) });
         }
     }
 

@@ -19,6 +19,9 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     private readonly IPdfService _pdf;
     private readonly ILogService _log;
 
+    // Rol actual del usuario logueado
+    private readonly string _userRole;
+
     public ProductsViewModel(
         IProductService products,
         IDialogService dialogs,
@@ -31,6 +34,9 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
         _excel = excel;
         _pdf = pdf;
         _log = log;
+
+        // Obtener el rol del usuario logueado
+        _userRole = SessionContext.Instance.RoleName ?? "Administrador";
     }
 
     // ==================== Filtros ====================
@@ -66,6 +72,9 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     /// <summary>Hay al menos un filtro rápido marcado (resalta el botón «Filtros»).</summary>
     public bool HasActiveQuickFilters => OnlyActive || ShowOnlyLowStock;
 
+    /// <summary>Indica si el usuario actual es Cajero.</summary>
+    public bool IsCajero => _userRole == "Cajero";
+
     /// <summary>
     /// Búsqueda en vivo: filtra mientras el usuario escribe (sin pulsar «Buscar»).
     /// </summary>
@@ -80,9 +89,20 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
         var results = await _products.GetInventoryAsync(
             SearchTerm, categoryId, OnlyActive ? true : null);
 
-        Products.Clear();
+        var filtered = ShowOnlyLowStock
+            ? results.Where(p => p.IsLowStock)
+            : results;
 
-        foreach (var p in results.Where(p => !ShowOnlyLowStock || p.IsLowStock))
+        // Para Cajero: primero sin stock (0), luego bajo stock, luego el resto.
+        // Para Admin: se mantiene el orden normal (por nombre).
+        var ordered = IsCajero
+            ? filtered
+                .OrderBy(p => p.Stock <= 0 ? 0 : (p.IsLowStock ? 1 : 2))
+                .ThenBy(p => p.Name)
+            : filtered.OrderBy(p => p.Name);
+
+        Products.Clear();
+        foreach (var p in ordered)
             Products.Add(p);
 
         ResultCount = Products.Count;
@@ -113,11 +133,16 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
 
     [RelayCommand]
     private void NewProduct()
-        => OpenEditor(null);
+    {
+        if (IsCajero) return;
+        OpenEditor(null);
+    }
 
     [RelayCommand]
     private void EditProduct()
     {
+        if (IsCajero) return;
+
         if (SelectedProduct is null)
         {
             _dialogs.ShowWarning("Selecciona un producto de la lista para editarlo.");
@@ -143,6 +168,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task DuplicateAsync()
     {
+        if (IsCajero) return;
+
         if (SelectedProduct is null)
         {
             _dialogs.ShowWarning("Selecciona el producto que deseas duplicar.");
@@ -157,6 +184,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task DeleteAsync()
     {
+        if (IsCajero) return;
+
         if (SelectedProduct is null)
         {
             _dialogs.ShowWarning("Selecciona el producto que deseas eliminar.");
@@ -199,6 +228,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task NewCategoryAsync()
     {
+        if (IsCajero) return;
+
         var editor = new Views.CategoryEditorWindow(App.ServiceProvider!);
         editor.LoadCategory(null);
 
@@ -212,6 +243,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task EditCategoryAsync()
     {
+        if (IsCajero) return;
+
         if (SelectedCategory is null || SelectedCategory.Id <= 0)
         {
             _dialogs.ShowWarning("Selecciona una categoría de la lista (no '(Todas)') para editarla.", "Categorías");
@@ -231,6 +264,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task DeleteCategoryAsync()
     {
+        if (IsCajero) return;
+
         if (SelectedCategory is null || SelectedCategory.Id <= 0)
         {
             _dialogs.ShowWarning("Selecciona una categoría de la lista (no '(Todas)') para eliminarla.", "Categorías");
@@ -252,6 +287,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private void ExportExcel()
     {
+        if (IsCajero) return;
+
         var file = _dialogs.SaveFileDialog(
             "Archivo Excel (*.xlsx)|*.xlsx", "Inventario.xlsx", "Exportar inventario");
 
@@ -264,6 +301,7 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private async Task ImportExcelAsync()
     {
+        if (IsCajero) return;
         var file = _dialogs.OpenFileDialog(
             "Archivo Excel (*.xlsx)|*.xlsx", "Importar productos desde Excel");
 
@@ -323,6 +361,8 @@ public partial class ProductsViewModel : ObservableObject, INavigableViewModel
     [RelayCommand]
     private void ExportPdf()
     {
+        if (IsCajero) return;
+
         var file = _dialogs.SaveFileDialog(
             "Archivo PDF (*.pdf)|*.pdf", "Inventario.pdf", "Exportar inventario a PDF");
 

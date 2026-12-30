@@ -4,50 +4,98 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:MiniMarketPro.Views"
+             xmlns:converters="clr-namespace:MiniMarketPro.Converters"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800"
-             >
+             d:DesignHeight="450" d:DesignWidth="800">
 
     <UserControl.Resources>
-        <DropShadowEffect x:Key="CardShadow" BlurRadius="16" ShadowDepth="2" Direction="270" Opacity="0.12" Color="#000000" />
+        <converters:CurrencyConverter x:Key="Currency" />
+
+        <Style TargetType="TextBlock" x:Key="SectionTitle">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="{DynamicResource AppFontSizeTitle}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="SectionSubtitle">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="{DynamicResource AppFontSizeSmall}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="KpiValue">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="{DynamicResource AppFontSizeXXLarge}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style TargetType="TextBlock" x:Key="KpiTitle">
+            <Setter Property="FontFamily" Value="Segoe UI" />
+            <Setter Property="FontSize" Value="{DynamicResource AppFontSizeMedium}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        </Style>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
-            <TextBlock Text="Productos con stock bajo" Style="{DynamicResource SectionTitle}" Margin="0,0,12,4" />
-            <TextBlock Text="Los siguientes productos tienen stock menor o igual a 5 o son 0."
-                       Style="{DynamicResource SectionSubtitle}" Margin="0,0,0,12" />
 
-            <Border Style="{DynamicResource Card}" Padding="12">
-                <ItemsControl ItemsSource="{Binding LowStockProducts}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border CornerRadius="6" Padding="8" Margin="0,2" BorderThickness="1" Background="#FFF7ED" BorderBrush="#F59E0B">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Code}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimaryBrush}" Width="80" Margin="0,0,8,0" />
-                                    <TextBlock Text="{Binding Name}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
-                                    <StackPanel Orientation="Vertical">
-                                        <TextBlock Text="Stock: {Binding Stock}" FontSize="{DynamicResource AppFontSizeXSmall}" Foreground="#D97706" />
-                                        <TextBlock Text="Mín: {Binding MinStock}" FontSize="{DynamicResource AppFontSizeXSmall}" Foreground="#92400E" />
-                                    </StackPanel>
+            <!-- ==================== Encabezado ==================== -->
+            <TextBlock Text="Stock Bajo" Style="{DynamicResource SectionTitle}" Margin="0,0,12,4" />
+            <TextBlock Text="Productos con stock menor o igual a 5 unidades o sin stock."
+                       Style="{DynamicResource SectionSubtitle}" Margin="0,0,0,16" />
+
+            <!-- ==================== Cards KPI estilo Dashboard ==================== -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Card: Total productos stock bajo -->
+                <Border Grid.Column="0" Style="{DynamicResource Card}" Margin="0,0,8,0" Effect="{StaticResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="TOTAL" Style="{DynamicResource KpiTitle}" Margin="0,4,0,4" />
+                        <TextBlock x:Name="TotalLowStockValue"
+                                   Text="{Binding TotalLowStock, StringFormat={}{0} productos}"
+                                   Style="{DynamicResource KpiValue}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card: Valor total en stock bajo -->
+                <Border Grid.Column="1" Style="{DynamicResource Card}" Margin="8,0,0,0" Effect="{StaticResource CardShadow}">
+                    <StackPanel>
+                        <TextBlock Text="VALOR" Style="{DynamicResource KpiTitle}" Margin="0,4,0,4" />
+                        <TextBlock Text="{Binding TotalValueLowStock, Converter={StaticResource Currency}}"
+                                   Style="{DynamicResource KpiValue}" Foreground="#D97706" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ==================== Lista de productos ==================== -->
+            <ItemsControl ItemsSource="{Binding LowStockProducts}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="6" Padding="8" Margin="0,2" BorderThickness="1" Background="#FFF7ED" BorderBrush="#F59E0B">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Code}" FontSize="{DynamicResource AppFontSizeSmall}" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" Width="60" Margin="0,0,6,0" />
+                                <TextBlock Text="{Binding Name}" FontSize="{DynamicResource AppFontSizeSmall}" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                <StackPanel Orientation="Vertical">
+                                    <TextBlock Text="Stock: {Binding Stock}" FontSize="{DynamicResource AppFontSizeXSmall}" Foreground="#D97706" />
+                                    <TextBlock Text="Mín: {Binding MinStock}" FontSize="{DynamicResource AppFontSizeXSmall}" Foreground="#92400E" />
                                 </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
 
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal" />
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
-            </Border>
+                <!-- Mensaje cuando no hay productos -->
+                <TextBlock Text="No hay productos con stock bajo en este momento."
+                           FontSize="{DynamicResource AppFontSizeMedium}" Foreground="{DynamicResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Visibility="{Binding HasLowStockProducts, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+            </ItemsControl>
 
-            <TextBlock Text="No hay productos con stock bajo en este momento."
-                       FontSize="{DynamicResource AppFontSizeMedium}" Foreground="{DynamicResource TextSecondaryBrush}"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                       Visibility="{Binding LowStockProducts.Count, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
         </StackPanel>
     </ScrollViewer>
 </UserControl>
