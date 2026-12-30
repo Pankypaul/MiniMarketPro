@@ -42,7 +42,7 @@ public class Product
     public int Stock { get; set; }
 
     /// <summary>Stock mínimo antes de generar una alerta.</summary>
-    public int MinStock { get; set; } = 5;
+    public int MinStock { get; set; } = 0;
 
     /// <summary>Tasa de IVA aplicada (ej. 19 para 19%).</summary>
     [Range(0, 100)]
