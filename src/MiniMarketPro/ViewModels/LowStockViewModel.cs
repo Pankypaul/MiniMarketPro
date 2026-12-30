@@ -8,17 +8,25 @@ using MiniMarketPro.ViewModels.Base;
 
 namespace MiniMarketPro.ViewModels;
 
-/// <summary>
-/// ViewModel para la vista de productos con stock bajo para el rol de cajero.
-/// </summary>
 public partial class LowStockViewModel : ObservableObject, INavigableViewModel
 {
+    private ObservableCollection<Product> _lowStockProducts = new();
+
+    public ObservableCollection<Product> LowStockProducts
+    {
+        get => _lowStockProducts;
+        set
+        {
+            _lowStockProducts = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ICommand RefreshCommand { get; } = new RelayCommand(async () => await LoadLowStockAsync());
+
     private readonly IProductService _products;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
-
-    [ObservableProperty]
-    private ObservableCollection<Product> _lowStockProducts = new();
 
     public LowStockViewModel(
         IProductService products,
@@ -28,13 +36,13 @@ public partial class LowStockViewModel : ObservableObject, INavigableViewModel
         _products = products;
         _navigation = navigation;
         _dialogs = dialogs;
-    }
 
-    public ICommand RefreshCommand { get; } = new RelayCommand(async () => await LoadLowStockAsync());
+        // Cargar datos al crear el ViewModel
+        _ = Task.Run(async () => await LoadLowStockAsync());
+    }
 
     public void OnNavigatedTo()
     {
-        _ = LoadLowStockAsync();
     }
 
     private async Task LoadLowStockAsync()
@@ -44,9 +52,6 @@ public partial class LowStockViewModel : ObservableObject, INavigableViewModel
             var items = await _products.GetLowStockAsync();
             LowStockProducts = new ObservableCollection<Product>(items);
         }
-        catch (Exception ex)
-        {
-            // Log error if needed
-        }
+        catch { }
     }
 }
